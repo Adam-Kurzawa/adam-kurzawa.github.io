@@ -1,6 +1,6 @@
 <template>
 	<div class="max-w-[1200px] w-full mx-auto py-20">
-		<div class="w-full animate-pulse py-10 px-15 rounded-[1rem] bg-white border-slate-200 border-1 flex flex-col gap-4">
+		<div class="w-full animate-pulse py-10 px-15 rounded-[1rem] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 border-1 flex flex-col gap-4">
 			<div class="flex w-full gap-2 mt-8 justify-center">
 				<div class="h-3 bg-slate-500 rounded-full w-32"></div>
 				<div class="h-3 bg-slate-500 rounded-full w-32"></div>

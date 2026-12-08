@@ -6,6 +6,7 @@ publicationDate: "01.05.2025"
 series: "Deus Vult"
 #chapterTitles
 youTubeVideoId: "2WgDwx757Z8"
+audioOnYouTube: true
 tags:
   - "horror"
   - "groza"

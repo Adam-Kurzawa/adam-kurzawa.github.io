@@ -23,6 +23,8 @@ const stories = defineCollection({
 		publicationDate,
 		series: z.string().optional(),
 		youTubeVideoId: z.string().optional(),
+		// true: „Słuchaj” na liście otwiera YouTube zamiast odtwarzacza na stronie
+		audioOnYouTube: z.boolean().default(false),
 		tags: z.array(z.string()).default([])
 	})
 })

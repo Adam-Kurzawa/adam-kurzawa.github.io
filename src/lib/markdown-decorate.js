@@ -5,10 +5,10 @@ import { H1_STYLE, H2_STYLE, H3_STYLE, H4_STYLE } from '../components/system/hea
 // co wcześniej useMarkdown.js robił w przeglądarce.
 
 const IMG = 'cursor-pointer transition-all rounded-[0.5rem] hover:bg-slate-200/50 hover:scale-110'
-const THEAD = 'bg-slate-50 text-slate-600 !text-base !font-bold !uppercase tracking-wider font-inter border-t border-t-slate-200 border-b border-b-slate-200 border-l border-l-slate-200'
-const TR = 'border-l border-l-slate-200'
-const TH = 'border-r border-r-slate-200 py-2 px-4'
-const TD = 'py-2 px-4 border-r border-r-slate-200 border-b border-b-slate-200'
+const THEAD = 'bg-slate-50 text-slate-600 !text-base !font-bold !uppercase tracking-wider font-inter border-t border-t-slate-200 border-b border-b-slate-200 border-l border-l-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-t-slate-700 dark:border-b-slate-700 dark:border-l-slate-700'
+const TR = 'border-l border-l-slate-200 dark:border-l-slate-700'
+const TH = 'border-r border-r-slate-200 dark:border-r-slate-700 py-2 px-4'
+const TD = 'py-2 px-4 border-r border-r-slate-200 border-b border-b-slate-200 dark:border-r-slate-700 dark:border-b-slate-700'
 
 const BY_TAG = { img: IMG, thead: THEAD, tr: TR, th: TH, td: TD, h1: H1_STYLE, h2: H2_STYLE, h3: H3_STYLE, h4: H4_STYLE }
 

@@ -54,7 +54,7 @@ const stories = ref([
 </script>
 
 <template>
-    <section class="bg-slate-50 py-24">
+    <section class="bg-slate-50 dark:bg-slate-900 py-24">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-16">
                 <div class="flex items-center gap-3 mb-4">

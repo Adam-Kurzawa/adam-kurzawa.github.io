@@ -13,11 +13,11 @@ const isLastPage = computed(() => props.showEnd !== false && props.chapterNumber
 </script>
 
 <template>
-	<div class="py-10 px-15 rounded-[1rem] bg-white border-slate-200 border-1">
+	<div class="py-10 px-15 rounded-[1rem] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 border-1">
 		<div class="mb-20 text-center space-y-5">
-			<div class="flex items-center justify-center gap-4 !text-xs !font-semibold text-slate-300 uppercase tracking-[0.2em] mt-2 mb-4">
+			<div class="flex items-center justify-center gap-4 !text-xs !font-semibold text-slate-300 dark:text-slate-600 uppercase tracking-[0.2em] mt-2 mb-4">
 				<span>{{ Number(props.metadata.charactersCount).toLocaleString('pl-PL') }} {{ t("reader.signs") }}</span>
-				<span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+				<span class="w-1.5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
 				<span>&copy; {{ props.metadata.publicationDate }}</span>
 			</div>
 			<Header1 class="!mt-10" :value="props.metadata.title" />
@@ -36,7 +36,7 @@ const isLastPage = computed(() => props.showEnd !== false && props.chapterNumber
 
 #reader-document > div > blockquote {
 	border-left-width: 0.5rem;
-	border-left-color: lightgrey;
+	border-left-color: var(--color-slate-300);
 	padding: 2rem;
 	margin-left: 2rem;
 }
@@ -48,9 +48,16 @@ const isLastPage = computed(() => props.showEnd !== false && props.chapterNumber
 }
 
 .code-inline {
-	background-color: lightgrey;
+	background-color: var(--color-slate-200);
 	border-radius: 0.5rem;
 	padding: 0.10rem 0.25rem;
 	font-size: 80%;
+}
+.dark #reader-document > div > blockquote {
+	border-left-color: var(--color-slate-700);
+}
+
+.dark .code-inline {
+	background-color: var(--color-slate-800);
 }
 </style>

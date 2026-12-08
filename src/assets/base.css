@@ -17,3 +17,14 @@
     --text-9xl:  7rem;
     --font-sans: "Inter";
 }
+
+/* Tryb ciemny sterowany klasą .dark na <html> (ustawia ją skrypt w BaseLayout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+    color-scheme: dark;
+}
+
+body {
+    @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-300 transition-colors;
+}

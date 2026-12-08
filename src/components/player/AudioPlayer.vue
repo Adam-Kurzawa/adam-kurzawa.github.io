@@ -82,14 +82,14 @@ audioStore.$onAction(({ args }) => {
 </script>
 
 <template>
-	<div v-if="isMinimized" class="flex flex-col gap-[1.5rem] absolute shadow-2xl border border-slate-200 p-6 fixed right-[-1rem] pr-[2rem] bottom-6 z-[200] bg-white rounded-[1rem]">
+	<div v-if="isMinimized" class="flex flex-col gap-[1.5rem] absolute shadow-2xl border border-slate-200 dark:border-slate-800 p-6 fixed right-[-1rem] pr-[2rem] bottom-6 z-[200] bg-white dark:bg-slate-900 rounded-[1rem]">
 		<AudioPlayerMaximize @show="onShow" />
 		<AudioPlayerPlaybackControls :state="state" :cover="audioStore.cover" :is-maximized="false" @play="onPlay" @pause="onPause" />
 	</div>
-	<div v-else class="flex flex-col gap-4 absolute shadow-2xl border border-slate-200 p-8 fixed right-6 bottom-6 z-[200] bg-white rounded-[1rem]">
+	<div v-else class="flex flex-col gap-4 absolute shadow-2xl border border-slate-200 dark:border-slate-800 p-8 fixed right-6 bottom-6 z-[200] bg-white dark:bg-slate-900 rounded-[1rem]">
 		<div class="absolute inset-0 overflow-hidden rounded-[1rem] z-1">
             <img class="w-full object-cover opacity-40 blur-xl" :src="audioStore.cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-white to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-slate-900 to-transparent"></div>
         </div>
 		<div class="flex flex-row w-full justify-between gap-[1rem] items-center w-[30rem] z-2">
 			<AudioPlayerHeader />

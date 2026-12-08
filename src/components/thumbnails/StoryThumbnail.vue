@@ -15,14 +15,14 @@ import Stats from '../system/Stats.vue';
 import Tag from '../system/Tag.vue';
 import { youTubeUrl } from '@/lib/urls.js';
 
-const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio' ])
+const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio', 'audioOnYouTube' ])
 </script>
 
 <template>
     <div class="relative bg-white dark:bg-slate-900 rounded-[1rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:row-span-1 md:flex-row group">
         <div class="absolute inset-0">
             <img class="w-full object-cover opacity-50 blur-xl" :src="props.img">
-            <div class="absolute inset-0 bg-gradient-to-l from-white via-white to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-l from-white via-white to-transparent dark:from-slate-900 dark:via-slate-900"></div>
         </div>
         <div class="w-full md:w-72 h-96 md:h-auto overflow-hidden relative flex-shrink-0 z-10">
             <img :alt="props.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :src="props.img">
@@ -40,7 +40,11 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                     <PrimaryButton value="Czytaj" :href="props.href">
                         <OpenBookIcon />
                     </PrimaryButton>
-                    <PrimaryButton v-if="props.audio" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
+                    <!-- audioOnYouTube: przycisk otwiera YouTube w nowej karcie; bez tego odpala odtwarzacz na stronie -->
+                    <PrimaryButton v-if="props.audio && props.audioOnYouTube" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
+                        <HeadphonesIcon />
+                    </PrimaryButton>
+                    <PrimaryButton v-else-if="props.audio" value="Słuchaj" @click="$emit('listen-to')">
                         <HeadphonesIcon />
                     </PrimaryButton>
                     <div class="flex gap-2">

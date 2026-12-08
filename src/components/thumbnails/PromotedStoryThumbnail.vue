@@ -17,7 +17,7 @@ const listenExternal = props.listenHref?.startsWith('http')
 </script>
 
 <template>
-    <div class="relative overflow-hidden rounded-[1rem] p-8 md:p-12 min-h-[500px] flex flex-col justify-start group shadow-2xl bg-slate-950 text-white">
+    <div class="relative overflow-hidden rounded-[1rem] p-8 md:p-12 min-h-[500px] flex flex-col justify-start group shadow-2xl bg-slate-950 text-white dark:ring-1 dark:ring-slate-800">
         <div class="absolute inset-0 z-0">
             <img class="w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-1000" :src="props.img">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>

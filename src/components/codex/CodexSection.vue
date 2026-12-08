@@ -12,7 +12,7 @@ const props = defineProps([ 'universum', 'href', 'cover', 'logo', 'index', 'desc
 
 <template>
     <div class="relative group">
-        <div class="absolute -inset-x-6 md:-inset-x-12 top-0 bottom-0 overflow-hidden -z-10 rounded-[1rem] border-1 border-slate-200 dark:border-white">
+        <div class="absolute -inset-x-6 md:-inset-x-12 top-0 bottom-0 overflow-hidden -z-10 rounded-[1rem] border-1 border-slate-200 dark:border-slate-800">
             <img alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000" :src="props.cover">
             <div class="absolute inset-0 bg-gradient-to-br from-white via-white/80 to-transparent dark:from-slate-950 dark:via-slate-950/80 dark:to-transparent"></div>
         </div>
@@ -21,7 +21,7 @@ const props = defineProps([ 'universum', 'href', 'cover', 'logo', 'index', 'desc
                 <div class="flex flex-col lg:w-3/5">
                     <div class="text-[13rem] font-black text-slate-900/5 dark:text-white/5 absolute -top-25 -left-5 select-none pointer-events-none">{{ `0${props.index}` }}</div>
                     <div class="inline-block w-fit px-6 py-2 mb-8 text-xs font-black uppercase tracking-[0.3em] text-white bg-rose-600">Space Opera</div>
-                    <img class="mb-12 leading-[0.85]" :src="props.logo" />
+                    <img class="mb-12 leading-[0.85] dark:invert" :src="props.logo" />
                     <Description :value="props.description" class="lg:flex-1" />
                     <div>
                         <a :href="props.href" class="flex items-center gap-4 mt-10 group/btn cursor-pointer">

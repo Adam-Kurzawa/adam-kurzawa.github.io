@@ -5,8 +5,8 @@ const t = useTranslation()
 </script>
 
 <template>
-    <section class="max-w-5xl mx-auto mt-40 py-10 px-6 border-b border-t border-slate-200">
-        <p class="text-lg text-slate-600 leading-[1.80rem] font-light">
+    <section class="max-w-5xl mx-auto mt-40 py-10 px-6 border-b border-t border-slate-200 dark:border-slate-800">
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-[1.80rem] font-light">
             {{ t('welcome.text') }} {{ t('welcome.buycoffee') }} {{ t('welcome.text2') }} {{ t('welcome.patronite') }}.
         </p>
     </section>

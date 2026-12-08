@@ -68,7 +68,7 @@ const supportLinks = [
 		<div class="lg:w-1/3 flex-shrink-0">
 			<div class="relative group">
 				<div class="absolute inset-0 bg-blue-600 rounded-[1rem] rotate-3 scale-105 opacity-10 group-hover:rotate-6 transition-transform"></div>
-				<div class="absolute inset-0 bg-transparent rounded-[1rem] rotate-8 scale-120 top-[2rem] left-[2rem] border border-slate-200 group-hover:rotate-18 transition-transform"></div>
+				<div class="absolute inset-0 bg-transparent rounded-[1rem] rotate-8 scale-120 top-[2rem] left-[2rem] border border-slate-200 dark:border-slate-700 group-hover:rotate-18 transition-transform"></div>
 				<div
 					class="relative aspect-[3/4] rounded-[1rem] overflow-hidden shadow-2xl">
 					<img alt="Adam Kurzawa"

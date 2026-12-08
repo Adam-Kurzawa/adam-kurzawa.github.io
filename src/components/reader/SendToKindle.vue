@@ -110,7 +110,7 @@ const handleSendingToKindle = () => {
 			</div>
 			<Input type="text" v-model="kindleAddress" placeholder="Twój email" required>
 				<template v-slot:postfix>
-					<p class="text-slate-400 bg-slate-50 !my-0 mx-4">@{{ domain }}</p>
+					<p class="text-slate-400 bg-slate-50 dark:bg-slate-900 !my-0 mx-4">@{{ domain }}</p>
 				</template>
 			</Input>
 			<Altcha @verified="onAltchaVerified" />

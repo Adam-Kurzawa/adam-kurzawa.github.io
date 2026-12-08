@@ -25,7 +25,7 @@ const props = defineProps([ 'title', 'href', 'img', 'publicationDate', 'descript
                 </div>
             </div>
             <a :href="props.href"><Header4 :value="props.title" /></a>
-            <a :href="props.href" class="block text-slate-500 text-sm leading-relaxed line-clamp-2">{{ props.description }}</a>
+            <a :href="props.href" class="block text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">{{ props.description }}</a>
             <div class="flex items-center justify-between">
                 <Hyperlink value="Czytaj" :href="props.href" />
                 <IconButton @click="$emit('share')">
