@@ -34,7 +34,7 @@ const title = chapterNumber === 1
 		<script is:inline src="/ejs.min.js"></script>
 		<script is:inline src="/jepub.min.js"></script>
 	</Fragment>
-	<main class="flex items-center pt-[10rem] pb-[5rem] px-[12rem] w-full transition-all bg-slate-50 dark:bg-slate-950">
+	<main class="flex items-center pt-44 lg:pt-[10rem] pb-[5rem] px-3 md:px-10 lg:px-[12rem] w-full transition-all bg-slate-50 dark:bg-slate-950">
 		<Reader client:only="vue" metadata={metadata} chapterNumber={chapterNumber} isEntryPage={chapterNumber === 1} />
 		<ReaderPageNavigation metadata={metadata} chapterNumber={chapterNumber}>
 			<ReaderDocument metadata={metadata} chapterNumber={chapterNumber}>

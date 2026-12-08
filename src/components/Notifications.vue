@@ -1,20 +1,51 @@
 <script setup>
-import { useNotificationStore } from '@/stores/notification';
-import SuccessNotification from './system/SuccessNotification.vue';
-import InfoNotification from './system/InfoNotification.vue';
-import WarningNotification from './system/WarningNotification.vue';
-import ErrorNotification from './system/ErrorNotification.vue';
+import { useNotificationStore } from '@/stores/notification'
+import Notification from './system/Notification.vue'
 
 const notificationStore = useNotificationStore()
 </script>
 
 <template>
-	<div class="fixed top-3 left-1/2 -translate-x-1/2 z-[1000] transition-all duration-500 transform translate-y-0 opacity-100 space-y-3">
-		<template v-for="notification in notificationStore.getNotifications">
-			<WarningNotification v-if="notification.type === 'warning'" :value="notification.value" />
-			<SuccessNotification v-else-if="notification.type === 'success'" :value="notification.value" />
-			<ErrorNotification v-else-if="notification.type === 'error'" :value="notification.value" />
-			<InfoNotification v-else :value="notification.value" />
-		</template>
-	</div>
+	<!-- Na telefonie na dole na całą szerokość, na większych ekranach w prawym dolnym rogu. -->
+	<TransitionGroup tag="div" name="toast" aria-live="polite"
+		class="fixed z-[1000] bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 flex flex-col items-stretch sm:items-end gap-3 pointer-events-none">
+		<Notification v-for="notification in notificationStore.getNotifications"
+			:key="notification.id"
+			:type="notification.type"
+			:value="notification.value"
+			@close="notificationStore.dismiss(notification.id)" />
+	</TransitionGroup>
 </template>
+
+<style scoped>
+.toast-enter-active,
+.toast-leave-active {
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-enter-from {
+	opacity: 0;
+	transform: translateY(1rem);
+}
+
+.toast-leave-to {
+	opacity: 0;
+	transform: translateX(1.5rem);
+}
+
+.toast-move {
+	transition: transform 0.3s ease;
+}
+
+.toast-leave-active {
+	position: absolute;
+	right: 0;
+	left: 0;
+}
+
+@media (min-width: 640px) {
+	.toast-leave-active {
+		left: auto;
+	}
+}
+</style>

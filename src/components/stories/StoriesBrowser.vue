@@ -48,9 +48,9 @@ const selectSorting = (value) => {
 </script>
 
 <template>
-	<div class="flex flex-row items-center">
-		<StoriesFilters :series="series" :selected-series="selectedSeries" class="flex-1" @select="selectSeries" />
-		<StoriesSorter :selected="sorting" @select="selectSorting" />
+	<div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+		<StoriesFilters :series="series" :selected-series="selectedSeries" class="flex-1 min-w-0" @select="selectSeries" />
+		<StoriesSorter class="self-start md:self-auto" :selected="sorting" @select="selectSorting" />
 	</div>
 	<div class="space-y-10">
 		<LazyStoryThumbnail v-for="story in visibleStories" :key="story.documentId" :metadata="story" />

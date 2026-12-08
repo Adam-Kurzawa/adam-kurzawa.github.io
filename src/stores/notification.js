@@ -1,5 +1,8 @@
 import { defineStore } from 'pinia'
 
+/** Jak długo powiadomienie zostaje na ekranie (ms). */
+export const NOTIFICATION_DURATION = 5_000
+
 export const useNotificationStore = defineStore('notification', {
     state: () => {
         return {
@@ -10,33 +13,17 @@ export const useNotificationStore = defineStore('notification', {
         getNotifications: (state) => state.notifications
     },
     actions: {
-        success(msg) {
-            const notification = { value: msg, type: 'success', id: crypto.randomUUID() }
+        push(type, msg) {
+            const notification = { value: msg, type, id: crypto.randomUUID() }
             this.notifications.push(notification)
-            setTimeout(() => {
-                this.notifications = this.notifications.filter(n => n.id !== notification.id)
-            }, 5_000)
+            setTimeout(() => this.dismiss(notification.id), NOTIFICATION_DURATION)
         },
-        warning(msg) {
-            const notification = { value: msg, type: 'warning', id: crypto.randomUUID() }
-            this.notifications.push(notification)
-            setTimeout(() => {
-                this.notifications = this.notifications.filter(n => n.id !== notification.id)
-            }, 5_000)
+        dismiss(id) {
+            this.notifications = this.notifications.filter(n => n.id !== id)
         },
-        error(msg) {
-            const notification = { value: msg, type: 'error', id: crypto.randomUUID() }
-            this.notifications.push(notification)
-            setTimeout(() => {
-                this.notifications = this.notifications.filter(n => n.id !== notification.id)
-            }, 5_000)
-        },
-        info(msg) {
-            const notification = { value: msg, type: 'info', id: crypto.randomUUID() }
-            this.notifications.push(notification)
-            setTimeout(() => {
-                this.notifications = this.notifications.filter(n => n.id !== notification.id)
-            }, 5_000)
-        }
+        success(msg) { this.push('success', msg) },
+        warning(msg) { this.push('warning', msg) },
+        error(msg) { this.push('error', msg) },
+        info(msg) { this.push('info', msg) }
     }
 })

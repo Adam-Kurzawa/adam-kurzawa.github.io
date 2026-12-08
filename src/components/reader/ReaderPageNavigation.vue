@@ -22,8 +22,8 @@ const hasMultiplePages = computed(() => props.metadata.chaptersCount > 1)
 </script>
 
 <template>
-	<div class="flex-grow items-center max-w-[1200px] mx-auto py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-		<div class="flex justify-between px-10 mb-10" v-if="hasMultiplePages">
+	<div class="flex-grow items-center max-w-[1200px] mx-auto py-8 lg:py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+		<div class="flex justify-between gap-2 md:px-10 mb-6 md:mb-10" v-if="hasMultiplePages">
       <SecondaryButton v-if="previousPageEnabled" :href="previousPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>
@@ -36,7 +36,7 @@ const hasMultiplePages = computed(() => props.metadata.chaptersCount > 1)
 			<div v-else></div>
 		</div>
 		<slot></slot>
-		<div class="flex justify-between px-10 mt-10" v-if="hasMultiplePages">
+		<div class="flex justify-between gap-2 md:px-10 mt-6 md:mt-10" v-if="hasMultiplePages">
       <SecondaryButton v-if="previousPageEnabled" :href="previousPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>

@@ -1,12 +1,5 @@
+/** Grupuje cyfry po trzy od prawej, np. 78345 → "78 345". */
 export const numberify = (number) => {
-    let str = ''
-    let src = number + ''
-
-    for(let i = 0; i < src.length; i++) {
-        if(i % 3 === 0 && i !== 0) {
-            str += ' '
-        } 
-        
-        str += src[i]
-    }
+    const digits = String(Math.trunc(Number(number) || 0))
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }

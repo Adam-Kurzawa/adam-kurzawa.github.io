@@ -12,7 +12,7 @@ const sortedSeries = computed(() => props.series.toSorted())
 </script>
 
 <template>
-    <div class="flex flex-row items-center gap-6 top-20 z-30 py-4 -mx-6 px-6">
+    <div class="flex flex-row items-center gap-3 md:gap-6 py-2 md:py-4">
         <FilterIcon />
         <IconButton v-if="props.selectedSeries" @click="emit('select', null)">
             <CloseIcon />

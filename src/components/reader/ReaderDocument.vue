@@ -13,16 +13,16 @@ const isLastPage = computed(() => props.showEnd !== false && props.chapterNumber
 </script>
 
 <template>
-	<div class="py-10 px-15 rounded-[1rem] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 border-1">
-		<div class="mb-20 text-center space-y-5">
-			<div class="flex items-center justify-center gap-4 !text-xs !font-semibold text-slate-300 dark:text-slate-600 uppercase tracking-[0.2em] mt-2 mb-4">
+	<div class="py-8 px-5 md:py-10 md:px-15 rounded-[1rem] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 border-1">
+		<div class="mb-12 md:mb-20 text-center space-y-5">
+			<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 !text-xs !font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mt-2 mb-4">
 				<span>{{ Number(props.metadata.charactersCount).toLocaleString('pl-PL') }} {{ t("reader.signs") }}</span>
 				<span class="w-1.5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
 				<span>&copy; {{ props.metadata.publicationDate }}</span>
 			</div>
 			<Header1 class="!mt-10" :value="props.metadata.title" />
 		</div>
-		<div id="reader-document" class="text-justify" style="font-size: 1.25rem; font-family: 'Times New Roman'">
+		<div id="reader-document" class="text-left md:text-justify hyphens-auto" style="font-size: 1.25rem; font-family: 'Times New Roman'">
 			<div><slot></slot></div>
 		</div>
 		<Header1 v-if="isLastPage" class="w-full text-center !mt-10" :value="t('reader.theEnd')" />

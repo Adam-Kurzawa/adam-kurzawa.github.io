@@ -17,15 +17,15 @@ const listenExternal = props.listenHref?.startsWith('http')
 </script>
 
 <template>
-    <div class="relative overflow-hidden rounded-[1rem] p-8 md:p-12 min-h-[500px] flex flex-col justify-start group shadow-2xl bg-slate-950 text-white dark:ring-1 dark:ring-slate-800">
+    <div class="relative overflow-hidden rounded-[1rem] p-6 md:p-12 min-h-[500px] flex flex-col justify-start group shadow-2xl bg-slate-950 text-white dark:ring-1 dark:ring-slate-800">
         <div class="absolute inset-0 z-0">
             <img class="w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-1000" :src="props.img">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
         </div>
-        <h3 class="text-3xl md:text-4xl font-serif z-10 mb-10">{{ props.title }}</h3>
+        <h3 class="text-3xl md:text-4xl font-serif z-10 mb-6 md:mb-10">{{ props.title }}</h3>
         <div class="relative z-10 flex flex-col md:flex-row gap-8">
-            <div class="w-48 flex flex-col gap-6">
-                <img :alt="props.title" class="rounded-[0.8rem] border border-white/5" :src="props.img">
+            <div class="w-full md:w-48 shrink-0 flex flex-col gap-4 md:gap-6">
+                <img :alt="props.title" class="w-48 md:w-full mx-auto rounded-[0.8rem] border border-white/5" :src="props.img">
                 <PrimaryButton v-if="props.listen" value="Posłuchaj" :href="props.listenHref" :target="listenExternal ? '_blank' : undefined" :rel="listenExternal ? 'noopener' : undefined">
                     <HeadphonesIcon />
                 </PrimaryButton>
@@ -34,7 +34,7 @@ const listenExternal = props.listenHref?.startsWith('http')
                 </PrimaryButton>
             </div>
             <div class="flex-1 flex flex-col gap-4">
-                <p v-for="(desc, index) in props.description" :key="`${props.title}-${desc}-${index}`" class="text-slate-300 text-sm leading-relaxed text-justify font-light">{{ desc }}</p>
+                <p v-for="(desc, index) in props.description" :key="`${props.title}-${desc}-${index}`" class="text-slate-300 text-sm leading-relaxed text-left md:text-justify font-light">{{ desc }}</p>
             </div>
         </div>
     </div>

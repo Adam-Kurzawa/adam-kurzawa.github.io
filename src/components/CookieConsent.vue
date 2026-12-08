@@ -72,4 +72,10 @@ img {
     width: 20rem;
     height: auto;
 }
+
+@media (max-width: 767px) {
+    img {
+        width: 11rem;
+    }
+}
 </style>

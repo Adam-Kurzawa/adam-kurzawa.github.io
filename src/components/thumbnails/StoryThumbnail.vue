@@ -20,14 +20,14 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
 
 <template>
     <div class="relative bg-white dark:bg-slate-900 rounded-[1rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:row-span-1 md:flex-row group">
-        <div class="absolute inset-0">
+        <div class="absolute inset-0 hidden md:block">
             <img class="w-full object-cover opacity-50 blur-xl" :src="props.img">
             <div class="absolute inset-0 bg-gradient-to-l from-white via-white to-transparent dark:from-slate-900 dark:via-slate-900"></div>
         </div>
         <div class="w-full md:w-72 h-96 md:h-auto overflow-hidden relative flex-shrink-0 z-10">
             <img :alt="props.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :src="props.img">
         </div>
-        <div class="flex-1 p-8 md:p-10 flex flex-col z-10">
+        <div class="flex-1 p-6 md:p-10 flex flex-col z-10">
             <div class="flex flex-col xl:flex-row justify-between items-start gap-6">
                 <div class="flex-1">
                     <button v-if="props.series" class="flex items-center gap-2 !text-xs !font-semibold !text-blue-600 dark:text-blue-400 !uppercase tracking-[0.2em] !mb-3 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">
@@ -36,7 +36,7 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                     </button>
                     <h2 class="text-3xl md:text-4xl font-serif text-slate-900 dark:text-white mb-4 leading-tight tracking-tight">{{ props.title }}</h2>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 mb-6 xl:mb-0">
                     <PrimaryButton value="Czytaj" :href="props.href">
                         <OpenBookIcon />
                     </PrimaryButton>
@@ -48,10 +48,10 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                         <HeadphonesIcon />
                     </PrimaryButton>
                     <div class="flex gap-2">
-                        <IconButton @click="$emit('download')">
+                        <IconButton @click="$emit('download')" title="Pobierz ePub" aria-label="Pobierz ePub">
                             <DownloadIcon />
                         </IconButton>
-                        <IconButton @click="$emit('share')">
+                        <IconButton @click="$emit('share')" title="Udostępnij" aria-label="Udostępnij">
                             <ShareIcon />
                         </IconButton>
                     </div>

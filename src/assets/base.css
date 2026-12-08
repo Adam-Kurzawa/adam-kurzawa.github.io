@@ -18,6 +18,14 @@
     --font-sans: "Inter";
 }
 
+/* Na telefonie najmniejsze rozmiary są nieczytelne (10,5 px), więc podnosimy je do 12 i 13 px. */
+@media (max-width: 767px) {
+    :root {
+        --text-xs: 0.75rem;
+        --text-sm: 0.8125rem;
+    }
+}
+
 /* Tryb ciemny sterowany klasą .dark na <html> (ustawia ją skrypt w BaseLayout). */
 @custom-variant dark (&:where(.dark, .dark *));
 
