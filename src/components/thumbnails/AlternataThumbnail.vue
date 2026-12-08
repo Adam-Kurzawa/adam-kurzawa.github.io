@@ -16,9 +16,9 @@ const props = defineProps([ 'title', 'img', 'description' ])
                 </SecondaryButton>
             </div>
         </div>
-        <div class="px-4 pb-4 flex flex-col gap-4">
+        <div class="px-4 pb-4 flex flex-col gap-2">
             <Header4 :value="props.title" />
-            <p class="text-slate-500 text-xs leading-relaxed line-clamp-4">{{ props.description }}</p>
+            <p class="text-slate-500 text-xs leading-relaxed line-clamp-7">{{ props.description }}</p>
         </div>
     </div>
 </template>

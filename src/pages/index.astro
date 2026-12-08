@@ -5,17 +5,20 @@ import NewBlogPosts from '@/components/home/NewBlogPosts.vue'
 import AlternataSection from '@/components/home/AlternataSection.vue'
 import DoktrynaSolarnaSection from '@/components/home/DoktrynaSolarnaSection.vue'
 import OtherStoriesSection from '@/components/home/OtherStoriesSection.vue'
-import { getBlogPosts } from '@/lib/content.js'
+import { getBlogPosts, getStories, youTubeUrl } from '@/lib/content.js'
+import { showBlog } from '@/lib/flags.js'
 
-const newestPosts = (await getBlogPosts()).slice(0, 6)
+const bukowe = (await getStories()).find(s => s.metadata.documentId === 'bukowe_widziadlo')?.metadata
+const bukoweListenHref = bukowe?.youTubeVideoId ? youTubeUrl(bukowe.youTubeVideoId) : undefined
+const newestPosts = showBlog ? (await getBlogPosts()).slice(0, 6) : []
 ---
 
 <BaseLayout>
 	<main class="flex-grow">
 		<Greetings />
-		<NewBlogPosts posts={newestPosts} />
-		<AlternataSection />
+		{showBlog && <NewBlogPosts posts={newestPosts} />}
+		<OtherStoriesSection bukoweListenHref={bukoweListenHref} />
 		<DoktrynaSolarnaSection />
-		<OtherStoriesSection />
+		<AlternataSection />
 	</main>
 </BaseLayout>

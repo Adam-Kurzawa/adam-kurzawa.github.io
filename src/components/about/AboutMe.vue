@@ -40,15 +40,9 @@ const storiesLinks = [
 
 const contactLinks = [
 	{
-		name: "LinkedIn",
-		profile: "TheEagle",
-		link: "lin.pl/theEagle",
-		icon: useStaticAsset('linkedin.png')
-	},
-	{
 		name: "Gmail",
-		profile: "TheEagle",
-		link: "gm.pl/theEagle",
+		profile: "the.alternata@gmail.com",
+		link: "mailto:the.alternata@gmail.com",
 		icon: useStaticAsset('gmail.png')
 	}
 ]
@@ -106,7 +100,7 @@ const supportLinks = [
 						Kontakt bezpośredni
 					</h4>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						<LargeButton v-for="value in contactLinks" :key="value.profile" :title="value.name" :description="value.profile" :href="value.link" target="_blank" rel="noopener">
+						<LargeButton v-for="value in contactLinks" :key="value.profile" :title="value.name" :description="value.profile" :href="value.link">
 							<img :src="value.icon" class="w-12 group-hover:scale-110 transition-transform" />
 						</LargeButton>
 					</div>

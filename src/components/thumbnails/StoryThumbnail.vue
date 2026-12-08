@@ -13,6 +13,7 @@ import IconButton from '../system/IconButton.vue';
 import PrimaryButton from '../system/PrimaryButton.vue';
 import Stats from '../system/Stats.vue';
 import Tag from '../system/Tag.vue';
+import { youTubeUrl } from '@/lib/urls.js';
 
 const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio' ])
 </script>
@@ -39,7 +40,7 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                     <PrimaryButton value="Czytaj" :href="props.href">
                         <OpenBookIcon />
                     </PrimaryButton>
-                    <PrimaryButton v-if="props.audio" value="Słuchaj" @click="$emit('listen-to')">
+                    <PrimaryButton v-if="props.audio" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
                         <HeadphonesIcon />
                     </PrimaryButton>
                     <div class="flex gap-2">

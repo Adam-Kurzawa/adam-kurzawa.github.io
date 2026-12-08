@@ -22,10 +22,6 @@ const stories = ref([
         key: 'slavic'
     },
     {
-        cover: useStaticAsset('pismo.jpg'),
-        key: 'script'
-    },
-    {
         cover: useStaticAsset('solstice.jpg'),
         key: 'solstice'
     },
@@ -40,6 +36,18 @@ const stories = ref([
     {
         cover: useStaticAsset('timestar.jpg'),
         key: 'dinoverse'
+    },
+    {
+        cover: useStaticAsset('timestar.jpg'),
+        key: 'rome'
+    },
+    {
+        cover: useStaticAsset('timestar.jpg'),
+        key: 'kemetverse'
+    },
+    {
+        cover: useStaticAsset('timestar.jpg'),
+        key: 'piasts'
     }
 ])
 
@@ -54,8 +62,9 @@ const stories = ref([
                 </div>
                 <ViewHeader :title="t('alternata-card.title')" :description="t('alternata-card.text')" />
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <AlternataThumbnail v-for="story in stories" :key="story.key" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
+            <!-- flex zamiast grida, żeby niepełny ostatni rząd był wyśrodkowany; szerokości = kolumny 1/2/4 z odstępem 1rem -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <AlternataThumbnail v-for="story in stories" :key="story.key" class="w-full md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
             </div>
         </div>
     </section>

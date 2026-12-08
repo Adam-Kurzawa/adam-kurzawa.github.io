@@ -6,24 +6,3 @@ doktryna_solarna:
   description: "Space opera opowiadająca o upadku Federacji Solarnej, wypeczeniu wzniosłych idei i wojnie z drapieżnym wszechświatem."
   logo: "ds.png"
   cover: "ds_cover.webp"
-
-deus_vult:
-  order: 2
-  title: "Deus Vult"
-  description: "Opowieści z przyszłości niedalekiej i odległej, poruszające tematy religijne i mistyczne."
-  logo: "deusvult.png"
-  cover: "deusvult_cover.webp"
-
-solstice:
-  order: 3
-  title: "Solstice"
-  description: "Brutalna IIWŚ, długa Zimna Wojna, agresywny wyścig kosmiczny nie tylko między kapitalistycznym Zachodem a komunistycznym Wschodem, ale i przeciwko ambintym wenom z siostrzanej Wenus."
-  logo: "solstice.png"
-  cover: "solstice_cover.webp"
-
-crimsonverse:
-  order: 4
-  title: "Karmazynowe gwiazdy"
-  description: "Gwiezdna Husaria i Zjednoczona Rzeczpospolita Polska walcząca o swoje miejsce w Drodze Mlecznej."
-  logo: "crimsonverse.png"
-  cover: "crimsonverse_cover.webp"

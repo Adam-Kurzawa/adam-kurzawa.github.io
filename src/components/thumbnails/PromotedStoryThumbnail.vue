@@ -2,7 +2,18 @@
 import HeadphonesIcon from '../icons/HeadphonesIcon.vue';
 import PrimaryButton from '../system/PrimaryButton.vue';
 
-const props = defineProps([ 'title', 'img', 'description' ])
+// readHref / listenHref: linki przycisków „Przeczytaj” i „Posłuchaj” (zewnętrzne otwierają się w nowej karcie).
+// listen: false chowa „Posłuchaj” — wtedy „Przeczytaj” jest głównym (niebieskim) przyciskiem.
+const props = defineProps({
+    title: String,
+    img: String,
+    description: Array,
+    readHref: String,
+    listenHref: String,
+    listen: { type: Boolean, default: true }
+})
+const external = props.readHref?.startsWith('http')
+const listenExternal = props.listenHref?.startsWith('http')
 </script>
 
 <template>
@@ -15,10 +26,10 @@ const props = defineProps([ 'title', 'img', 'description' ])
         <div class="relative z-10 flex flex-col md:flex-row gap-8">
             <div class="w-48 flex flex-col gap-6">
                 <img :alt="props.title" class="rounded-[0.8rem] border border-white/5" :src="props.img">
-                <PrimaryButton value="Posłuchaj">
+                <PrimaryButton v-if="props.listen" value="Posłuchaj" :href="props.listenHref" :target="listenExternal ? '_blank' : undefined" :rel="listenExternal ? 'noopener' : undefined">
                     <HeadphonesIcon />
                 </PrimaryButton>
-                <PrimaryButton value="Przeczytaj" class="!bg-white/10 hover:!bg-white/20 !backdrop-blur-md shadow-none">
+                <PrimaryButton value="Przeczytaj" :href="props.readHref" :target="external ? '_blank' : undefined" :rel="external ? 'noopener' : undefined" :class="props.listen ? '!bg-white/10 hover:!bg-white/20 !backdrop-blur-md shadow-none' : ''">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
                 </PrimaryButton>
             </div>

@@ -24,7 +24,7 @@ export const messages = {
             "title": "Antologia \"Alternata\"",
             "subtitle": "Siedem opowiadań z innych światów",
             "text": "Nordycka space opera, słowiańskie demony cyberprzestrzeni, pismo starsze niż Wszechświat, objawienie religijne na innej planecie... Debiutancki zbiór opowiadań przeniesie Was w świat skrzywionych rzeczywistości. Odwiedzicie przyszłość bliską i bardzo daleką. Zmienicie przyszłość Ziemi, człowieka, a nawet Układu Słonecznego. Zdecydujecie o losach marsjańskich kolonii oraz całego Chrześcijaństwa.",
-            "launch": "Premiera maj 2027",
+            "launch": "Premiera maj 2028",
             "read-more": "Przeczytaj fragment",
             "stories": {
                 "walhalla": {
@@ -36,11 +36,7 @@ export const messages = {
                     "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
                 },
                 "slavic": {
-                    "title": "Nowa baśń",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
-                },
-                "script": {
-                    "title": "Słowa Wszechświata",
+                    "title": "Slavpunk",
                     "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
                 },
                 "solstice": {
@@ -53,6 +49,22 @@ export const messages = {
                 },
                 "revelations": {
                     "title": "Konflikt objawień",
+                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                },
+                "dinoverse": {
+                    "title": "Dinoverse",
+                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                },
+                "rome": {
+                    "title": "Wszystkie Gwiazdy Rzymu",
+                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                },
+                "kemetverse": {
+                    "title": "Kemetverse Baa",
+                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                },
+                "piasts": {
+                    "title": "Piastowie na Marsie",
                     "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
                 }
             }

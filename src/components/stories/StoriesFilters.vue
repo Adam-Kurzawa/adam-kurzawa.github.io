@@ -22,11 +22,7 @@ const sortedSeries = computed(() => props.series.toSorted())
                 v-for="series in sortedSeries"
                 :key="series"
                 :value="series"
-                :class="[
-                    series === props.selectedSeries ?
-                        '!bg-slate-900 dark:!bg-white !text-white dark:!text-slate-950 !border-slate-900 dark:!border-white' : 
-                        ''
-                ]"
+                :active="series === props.selectedSeries"
                 @click="emit('select', series)"
             ></SecondaryButton>
         </div>
