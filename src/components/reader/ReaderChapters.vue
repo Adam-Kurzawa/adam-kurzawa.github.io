@@ -1,29 +1,22 @@
 <script setup>
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { useTranslation } from '@/utils/useTranslation'
 import Header3 from '../system/Header3.vue'
 import CloseIcon from '../icons/CloseIcon.vue'
 import IconButton from '../system/IconButton.vue'
+import { storyUrl } from '@/lib/urls.js'
 
 const props = defineProps([ 'visible', 'metadata', 'chapterNumber' ])
 
 const t = useTranslation()
-const router = useRouter()
-const route = useRoute()
 
 const chapterTitles = computed(() => {
 	const titles = props.metadata.chapterTitles
 
-	if(titles && titles !== null)
-		return titles;
-	else 
-		return Array
-			.apply(null, Array(props.metadata.chaptersCount))
-			.map((el, index) => `${t("reader.epub-chapter")} ${index + 1}`)
+	return Array
+		.from({ length: props.metadata.chaptersCount })
+		.map((_, index) => titles?.[index] ?? `${t("reader.epub-chapter")} ${index + 1}`)
 })
-
-const jumpToChapter = (chapterNumber) => router.push({ name: 'reader', params: { title: route.params.title, chapter: chapterNumber, type: route.params.type } })
 </script>
 
 <template>
@@ -37,7 +30,7 @@ const jumpToChapter = (chapterNumber) => router.push({ name: 'reader', params: {
 					</IconButton>
 				</div>
 				<div class="space-y-2 overflow-y-auto no-scrollbar flex-1">
-					<button class="w-full text-left p-4 rounded-[0.5rem] cursor-pointer transition-all group hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent" v-for="(chapterTitle, index) in chapterTitles" :class="[ (index + 1) === props.chapterNumber ? '!bg-blue-50 !dark:bg-blue-900/20 border !border-blue-100 !dark:border-blue-900/30' : '' ]" @click="() => jumpToChapter(index + 1)">
+					<a class="block w-full text-left p-4 rounded-[0.5rem] cursor-pointer transition-all group hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent" v-for="(chapterTitle, index) in chapterTitles" :key="index" :href="storyUrl(props.metadata.documentId, index + 1)" :class="[ (index + 1) === props.chapterNumber ? '!bg-blue-50 !dark:bg-blue-900/20 border !border-blue-100 !dark:border-blue-900/30' : '' ]">
 						<div v-if="(index + 1) === props.chapterNumber" class="flex items-center gap-3">
 							<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
 							<span class="text-base font-medium text-blue-600 dark:text-blue-400">{{ chapterTitle }}</span>
@@ -46,7 +39,7 @@ const jumpToChapter = (chapterNumber) => router.push({ name: 'reader', params: {
 							<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
 							<span class="text-base font-medium text-slate-600 dark:text-slate-400">{{ chapterTitle }}</span>
 						</div>
-					</button>
+					</a>
 				</div>
 			</div>
 		</div>

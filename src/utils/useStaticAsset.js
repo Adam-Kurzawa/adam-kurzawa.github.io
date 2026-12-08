@@ -1,4 +1,2 @@
-export const useStaticAsset = (file) => {
-    const host = import.meta.env.VITE_CDN_HOST
-    return host + "/" + file
-}
+// Obrazki leżą w public/img i są serwowane razem ze stroną.
+export const useStaticAsset = (file) => `/img/${file}`

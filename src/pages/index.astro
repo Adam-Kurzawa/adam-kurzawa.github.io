@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Greetings from '@/components/home/Greetings.vue'
+import NewBlogPosts from '@/components/home/NewBlogPosts.vue'
+import AlternataSection from '@/components/home/AlternataSection.vue'
+import DoktrynaSolarnaSection from '@/components/home/DoktrynaSolarnaSection.vue'
+import OtherStoriesSection from '@/components/home/OtherStoriesSection.vue'
+import { getBlogPosts } from '@/lib/content.js'
+
+const newestPosts = (await getBlogPosts()).slice(0, 6)
+---
+
+<BaseLayout>
+	<main class="flex-grow">
+		<Greetings />
+		<NewBlogPosts posts={newestPosts} />
+		<AlternataSection />
+		<DoktrynaSolarnaSection />
+		<OtherStoriesSection />
+	</main>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import '@/assets/main.css'
+import Navbar from '@/components/Navbar.vue'
+import Copyrights from '@/components/footer/Copyrights.vue'
+import CookieConsent from '@/components/CookieConsent.vue'
+import Notifications from '@/components/Notifications.vue'
+import Gallery from '@/components/Gallery.vue'
+import AudioPlayer from '@/components/player/AudioPlayer.vue'
+import WorkInProgress from '@/components/WorkInProgress.vue'
+
+interface Props {
+	title?: string
+	description?: string
+	image?: string
+}
+
+const SITE_TITLE = 'Alternata - blog Adama Kurzawy'
+const {
+	title,
+	description = 'Autorski blog sci-fi Adama Kurzawy: opowiadania, uniwersa i artykuły.',
+	image
+} = Astro.props
+
+const pageTitle = title ? `${title} | Alternata` : SITE_TITLE
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = image ? new URL(image, Astro.site) : undefined
+
+const hideContent = import.meta.env.PUBLIC_HIDE_CONTENT === 'true'
+const showAudioPlayer = import.meta.env.PUBLIC_SHOW_AUDIO_PLAYER === 'true'
+---
+
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Alternata" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<link rel="icon" href="/favicon.ico" />
+		<slot name="head" />
+	</head>
+	<body>
+		<div id="ytplayer" class="yt"></div>
+		<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white dark:bg-slate-950 h-28">
+			<Navbar />
+		</header>
+		<div class="primary-background-color-light">
+			<CookieConsent client:only="vue" />
+			<Notifications client:only="vue" />
+			<Gallery client:only="vue" />
+			{showAudioPlayer && <AudioPlayer client:only="vue" />}
+			{hideContent ? <WorkInProgress /> : <slot />}
+		</div>
+		<footer class="bg-slate-50 py-20 border-t border-slate-100">
+			<div class="max-w-7xl mx-auto px-6">
+				<div class="flex flex-col gap-1">
+					<p class="text-3xl font-yeseva text-slate-900">Alternata</p>
+					<p class="text-base text-slate-500">Autorski blog Adama Kurzawy</p>
+				</div>
+				<Copyrights />
+			</div>
+		</footer>
+	</body>
+</html>

@@ -1,9 +1,10 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { defineAsyncComponent, onMounted, ref } from 'vue'
 import { EpubService } from '@/utils/EpubService.js'
 import { useTranslation } from '@/utils/useTranslation'
 import { useUrl } from '@/utils/useUrl'
-import SendToKindle from './SendToKindle.vue'
+// Okno Kindle ciągnie Altchę: ładujemy je dopiero przy pierwszym otwarciu.
+const SendToKindle = defineAsyncComponent(() => import('./SendToKindle.vue'))
 import { useCookies } from '@vueuse/integrations/useCookies'
 import SecondaryButton from '../system/SecondaryButton.vue'
 import ChaptersIcon from '../icons/ChaptersIcon.vue'
@@ -16,10 +17,12 @@ import BookmarkIcon from '../icons/BookmarkIcon.vue'
 import { useNotificationStore } from '@/stores/notification'
 import { useToggle } from '@vueuse/core'
 
-const props = defineProps([ 'fontSize', 'font', 'htmlContent', 'htmlChapters', 'metadata', 'chapterNumber' ])
+const props = defineProps([ 'font', 'metadata', 'chapterNumber' ])
 
 const scrollCookieName = encodeURIComponent(`${props.metadata.documentId}_scroll`)
 const chapterCookieName = encodeURIComponent(`${props.metadata.documentId}_chapter`)
+// Ścieżka "/", żeby zakładka była widoczna z każdego rozdziału (każdy to osobny URL).
+const cookieOptions = { path: '/' }
 
 const t = useTranslation()
 const url = useUrl()
@@ -29,21 +32,21 @@ const notificationStore = useNotificationStore()
 const isBookmarked = ref()
 const [ kindleModalOpen, toogleKindleModalVisibility ] = useToggle()
 
+const pageHeight = () => document.documentElement.scrollHeight
+
 const bookmarkProgress = () => {
 	if(isBookmarked.value) {
-		cookies.remove(scrollCookieName)
-		cookies.remove(chapterCookieName)
+		cookies.remove(scrollCookieName, cookieOptions)
+		cookies.remove(chapterCookieName, cookieOptions)
 		isBookmarked.value = false
 		notificationStore.info('Usunięto zakładkę')
 	} else {
-		const appHeight = document.querySelector('#app').clientHeight
-		const scrollPosition = window.scrollY
-		const progress = scrollPosition / appHeight
+		const progress = window.scrollY / pageHeight()
 	
 		notificationStore.success('Zapisano zakładkę')
 
-		cookies.set(scrollCookieName, progress)
-		cookies.set(chapterCookieName, props.chapterNumber)
+		cookies.set(scrollCookieName, progress, cookieOptions)
+		cookies.set(chapterCookieName, props.chapterNumber, cookieOptions)
 		isBookmarked.value = true
 	}
 }
@@ -55,15 +58,15 @@ onMounted(() => {
 
 	if(chapterCookie === props.chapterNumber) {
 		const progress = parseFloat(cookieValue ?? '0')
-		const appHeight = document.querySelector('#app').clientHeight
-		const viewportHeight = window.innerHeight
-		const scrollY = Math.min(appHeight - viewportHeight, appHeight * progress)
+		const scrollY = Math.min(pageHeight() - window.innerHeight, pageHeight() * progress)
 		window.scroll(window.scrollX, scrollY)
 		notificationStore.info('Przywrócono postęp czytania')
 	}
 })
 
-const saveAsEpub = () => EpubService.saveAsEpub(props.metadata, props.htmlChapters, t("reader.epub-chapter"), 'pl')
+const saveAsEpub = () => EpubService
+	.saveAsEpub(props.metadata, t("reader.epub-chapter"), 'pl')
+	.catch(() => notificationStore.error('Nie udało się wygenerować pliku ePub'))
 
 const share = () => {
 	navigator.share({
@@ -75,7 +78,7 @@ const share = () => {
 </script>
 
 <template>
-	<SendToKindle :story="props.htmlContent" :visible="kindleModalOpen" @hide="toogleKindleModalVisibility" />
+	<SendToKindle v-if="kindleModalOpen" :metadata="props.metadata" :visible="kindleModalOpen" @hide="toogleKindleModalVisibility" />
 	<div class="flex fixed justify-center bg-white py-8 top-[6rem] w-full gap-8 left-0 z-50 shadow-lg">
 		<div class="flex items-center gap-2">
 			<SecondaryButton value="Rozdziały" @click="$emit('show-chapters')">
@@ -100,7 +103,7 @@ const share = () => {
 			</IconButton>
 		</div>
 		<div class="flex items-center gap-2">
-			<select @change="(event) => $emit('set-font-family', event.target.value)" class="flex items-center justify-between w-[11rem] px-4 py-2 bg-slate-50 border border-slate-100 rounded-[0.5rem] !text-sm text-semibold text-slate-400 transition-all">
+			<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" class="flex items-center justify-between w-[11rem] px-4 py-2 bg-slate-50 border border-slate-100 rounded-[0.5rem] !text-sm text-semibold text-slate-400 transition-all">
 				<option value="Times New Roman" :style="{ fontFamily: 'Times New Roman' }">Times New Roman</option>
 				<option value="Georgia" :style="{ fontFamily: 'Georgia' }">Georgia</option>
 				<option value="Arial" :style="{ fontFamily: 'Arial' }">Arial</option>
@@ -109,7 +112,7 @@ const share = () => {
 			</select>
 			<div class="flex flex-row">
 				<SecondaryButton class="rounded-br-none rounded-tr-none" value="+" @click="$emit('increase-font-size')" />
-				<SecondaryButton class="rounded-bl-none rounded-tl-none border-l-0" value="-" @click="$emit('decrease-font-size')" :disabled="props.font.value <= 0.25" />
+				<SecondaryButton class="rounded-bl-none rounded-tl-none border-l-0" value="-" @click="$emit('decrease-font-size')" :disabled="props.font.size.value <= 0.25" />
 			</div>
 		</div>
 	</div>

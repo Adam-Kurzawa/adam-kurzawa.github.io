@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import { messages } from '@/assets/i18n/messages.js'
+---
+
+<BaseLayout title="Nie znaleziono strony">
+	<GenericView>
+		<p>{messages.pl['page-not-found']}</p>
+	</GenericView>
+</BaseLayout>

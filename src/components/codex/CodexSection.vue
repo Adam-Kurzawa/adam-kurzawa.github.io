@@ -1,16 +1,13 @@
 <script setup>
-import { useRouter } from 'vue-router';
 import Description from '../system/Description.vue';
 import LargeButton from '../system/LargeButton.vue';
 import PersonIcon from '../icons/PersonIcon.vue';
 import OpenBookIcon from '../icons/OpenBookIcon.vue';
 import ArrowRightIcon from '../icons/ArrowRightIcon.vue';
 
-const props = defineProps([ 'universum', 'cover', 'logo', 'index', 'description', 'links' ])
+const props = defineProps([ 'universum', 'href', 'cover', 'logo', 'index', 'description', 'links' ])
 
-const router = useRouter()
 
-const exploreAll = () => router.push({ name: 'wiki', params: { universum: props.universum } })
 </script>
 
 <template>
@@ -27,18 +24,18 @@ const exploreAll = () => router.push({ name: 'wiki', params: { universum: props.
                     <img class="mb-12 leading-[0.85]" :src="props.logo" />
                     <Description :value="props.description" class="lg:flex-1" />
                     <div>
-                        <button @click="exploreAll" class="flex items-center gap-4 mt-10 group/btn cursor-pointer">
+                        <a :href="props.href" class="flex items-center gap-4 mt-10 group/btn cursor-pointer">
                             <div class="w-12 h-12 bg-black dark:bg-white text-white dark:text-black rounded-[0.3rem] flex items-center justify-center group-hover/btn:scale-110 transition-transform">
                                 <OpenBookIcon size="22" />
                             </div>
                             <span class="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">Eksploruj wszystkie wpisy</span>
                             <ArrowRightIcon />
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <div class="lg:w-2/5">
                     <div class="flex flex-col gap-4">
-                        <LargeButton v-for="value in props.links.slice(0, 5)" :key="value.key" :title="value.title" :description="value.description">
+                        <LargeButton v-for="value in props.links.slice(0, 5)" :key="value.documentId" :href="value.href" :title="value.title" :description="value.description">
                             <PersonIcon class="!m-3 group-hover/btn:scale-120 transition-transform" />
                         </LargeButton>
                     </div>

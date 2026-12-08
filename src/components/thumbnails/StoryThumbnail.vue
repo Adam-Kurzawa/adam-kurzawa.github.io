@@ -14,7 +14,7 @@ import PrimaryButton from '../system/PrimaryButton.vue';
 import Stats from '../system/Stats.vue';
 import Tag from '../system/Tag.vue';
 
-const props = defineProps([ 'title', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio' ])
+const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio' ])
 </script>
 
 <template>
@@ -36,7 +36,7 @@ const props = defineProps([ 'title', 'img', 'series', 'tags', 'publicationDate',
                     <h2 class="text-3xl md:text-4xl font-serif text-slate-900 dark:text-white mb-4 leading-tight tracking-tight">{{ props.title }}</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <PrimaryButton value="Czytaj" @click="$emit('read')">
+                    <PrimaryButton value="Czytaj" :href="props.href">
                         <OpenBookIcon />
                     </PrimaryButton>
                     <PrimaryButton v-if="props.audio" value="Słuchaj" @click="$emit('listen-to')">

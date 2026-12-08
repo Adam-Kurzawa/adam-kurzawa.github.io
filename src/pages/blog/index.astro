@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ViewHeader from '@/components/system/ViewHeader.vue'
+import BlogYearSection from '@/components/blog/BlogYearSection.vue'
+import { getBlogPostsByYear } from '@/lib/content.js'
+
+const postsByYear = await getBlogPostsByYear()
+---
+
+<BaseLayout title="Blog">
+	<GenericView>
+		<Breadcrumbs locations={[{ name: 'Blog', target: '/blog/' }]} />
+		<ViewHeader title="Blog" description="Blah blah blah" />
+		<div class="space-y-30">
+			{postsByYear.map(([year, posts]) => <BlogYearSection year={year} posts={posts} />)}
+		</div>
+	</GenericView>
+</BaseLayout>

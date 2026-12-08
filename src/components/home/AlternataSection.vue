@@ -1,13 +1,11 @@
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { useTranslation } from '@/utils/useTranslation'
 import HighlightedTag from './../system/HighlightedTag.vue'
 import AlternataThumbnail from '../thumbnails/AlternataThumbnail.vue'
 import ViewHeader from '../system/ViewHeader.vue'
 import { useStaticAsset } from '@/utils/useStaticAsset'
 
-const router = useRouter()
 const t = useTranslation()
 
 const stories = ref([
@@ -45,12 +43,6 @@ const stories = ref([
     }
 ])
 
-const openReader = (obj) => {
-    router.push({
-        name: 'reader',
-        params: { title: obj.key, type: 'fragment' }
-    })
-}
 </script>
 
 <template>
@@ -63,7 +55,7 @@ const openReader = (obj) => {
                 <ViewHeader :title="t('alternata-card.title')" :description="t('alternata-card.text')" />
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <AlternataThumbnail v-for="story in stories" :key="story.key" @click="openReader(story)" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
+                <AlternataThumbnail v-for="story in stories" :key="story.key" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
             </div>
         </div>
     </section>

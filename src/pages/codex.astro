@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ViewHeader from '@/components/system/ViewHeader.vue'
+import CodexSection from '@/components/codex/CodexSection.vue'
+import { getUniverses, wikiUrl } from '@/lib/content.js'
+import { useStaticAsset } from '@/utils/useStaticAsset'
+
+const universes = await getUniverses()
+const description = 'Witaj w sercu uniwersów Alternaty. Tutaj gromadzimy wiedzę o postaciach, technologiach i historii światów, które narodziły się w wyobraźni. Wybierz ścieżkę, by dowiedzieć się więcej.'
+---
+
+<BaseLayout title="Codex" description={description}>
+	<GenericView>
+		<Breadcrumbs locations={[{ name: 'Codex', target: '/codex/' }]} />
+		<ViewHeader title="Codex" description={description} />
+		<div class="py-20 space-y-48">
+			{universes.map((universum, index) => (
+				<CodexSection
+					universum={universum.universum}
+					href={wikiUrl(universum.universum)}
+					index={index + 1}
+					cover={useStaticAsset(universum.cover)}
+					logo={useStaticAsset(universum.logo)}
+					description={universum.description}
+					links={universum.values}
+				/>
+			))}
+		</div>
+	</GenericView>
+</BaseLayout>

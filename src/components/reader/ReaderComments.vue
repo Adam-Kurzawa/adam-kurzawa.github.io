@@ -1,9 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useTranslation } from '@/utils/useTranslation'
-import { useFirestore, useCollection } from 'vuefire'
-import { collection } from 'firebase/firestore'
+import { collection, onSnapshot } from 'firebase/firestore'
+import { firestore } from '@/firebase'
 import Altcha from '../Altcha.vue'
 import { AlternataClient } from '@/utils/AlternataClient'
 import Header3 from '../system/Header3.vue'
@@ -16,16 +15,25 @@ import { useNotificationStore } from '@/stores/notification'
 import PersonIcon from '../icons/PersonIcon.vue'
 import Input from '../system/Input.vue'
 
-const props = defineProps([ 'visible' ])
+const props = defineProps([ 'visible', 'metadata' ])
 
-const route = useRoute()
 const t = useTranslation()
-const firestore = useFirestore()
 const notificationStore = useNotificationStore()
 
-const commentsFirestoreCollection = collection(firestore, `${route.params.title}_pl_comments`)
-const commentsUnsorted = useCollection(commentsFirestoreCollection)
-const comments = computed(() => commentsUnsorted.value.sort((a, b) => b.createdAt - a.createdAt))
+// Komentarze czytane bezpośrednio z Firestore, na żywo.
+const commentsUnsorted = ref([])
+const comments = computed(() => commentsUnsorted.value.toSorted((a, b) => b.createdAt - a.createdAt))
+
+let unsubscribe = null
+
+onMounted(() => {
+	const commentsCollection = collection(firestore, `${props.metadata.documentId}_pl_comments`)
+	unsubscribe = onSnapshot(commentsCollection, snapshot => {
+		commentsUnsorted.value = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+	})
+})
+
+onUnmounted(() => unsubscribe?.())
 
 const altcha = ref(null)
 
@@ -40,7 +48,7 @@ const addComment = () => {
 		const newComment = {
 			name: name,
 			text: text,
-			storyTitle: route.params.title,
+			storyTitle: props.metadata.documentId,
 			locale: 'pl'
 		}
 

@@ -1,24 +1,21 @@
 <script setup>
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { useTranslation } from '@/utils/useTranslation'
 import SecondaryButton from '../system/SecondaryButton.vue'
 import ShortArrowLeftIcon from '../icons/ShortArrowLeftIcon.vue'
 import PrimaryButton from '../system/PrimaryButton.vue'
 import ShortArrowRightIcon from '../icons/ShortArrowRightIcon.vue'
+import { storyUrl } from '@/lib/urls.js'
 
+// Renderowany statycznie: nawigacja między rozdziałami to zwykłe linki.
 const props = defineProps([ 'metadata', 'chapterNumber' ])
 
-const router = useRouter()
-const route = useRoute()
 const t = useTranslation()
 
-const toStories = () => router.push({ name: 'stories' })
-
-const previousPage = () => router.push({ name: 'reader', params: { title: route.params.title, chapter: Math.max(1, props.chapterNumber - 1) }, type: route.params.type })
+const previousPageUrl = computed(() => storyUrl(props.metadata.documentId, props.chapterNumber - 1))
 const previousPageEnabled = computed(() => props.chapterNumber !== 1)
 
-const nextPage = () => router.push({ name: 'reader', params: { title: route.params.title, chapter: Math.min(props.metadata.chaptersCount, props.chapterNumber + 1) }, type: route.params.type })
+const nextPageUrl = computed(() => storyUrl(props.metadata.documentId, props.chapterNumber + 1))
 const nextPageEnabled = computed(() => props.chapterNumber !== props.metadata.chaptersCount)
 
 const hasMultiplePages = computed(() => props.metadata.chaptersCount > 1)
@@ -27,26 +24,26 @@ const hasMultiplePages = computed(() => props.metadata.chaptersCount > 1)
 <template>
 	<div class="flex-grow items-center max-w-[1200px] mx-auto py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">
 		<div class="flex justify-between px-10 mb-10" v-if="hasMultiplePages">
-      <SecondaryButton v-if="previousPageEnabled" @click="previousPage" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
+      <SecondaryButton v-if="previousPageEnabled" :href="previousPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>
-      <SecondaryButton v-else @click="toStories" value="Powrót do listy" class="border-none !bg-transparent">
+      <SecondaryButton v-else href="/stories/" value="Powrót do listy" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>
-      <PrimaryButton v-if="nextPageEnabled" @click="nextPage" :value="`${t('reader.epub-chapter')} ${props.chapterNumber + 1}`" class="flex-row-reverse">
+      <PrimaryButton v-if="nextPageEnabled" :href="nextPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber + 1}`" class="flex-row-reverse">
         <ShortArrowRightIcon />
       </PrimaryButton>
 			<div v-else></div>
 		</div>
 		<slot></slot>
 		<div class="flex justify-between px-10 mt-10" v-if="hasMultiplePages">
-      <SecondaryButton v-if="previousPageEnabled" @click="previousPage" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
+      <SecondaryButton v-if="previousPageEnabled" :href="previousPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber - 1}`" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>
-      <SecondaryButton v-else @click="toStories" value="Powrót do listy" class="border-none !bg-transparent">
+      <SecondaryButton v-else href="/stories/" value="Powrót do listy" class="border-none !bg-transparent">
         <ShortArrowLeftIcon />
       </SecondaryButton>
-      <PrimaryButton v-if="nextPageEnabled" @click="nextPage" :value="`${t('reader.epub-chapter')} ${props.chapterNumber + 1}`" class="flex-row-reverse">
+      <PrimaryButton v-if="nextPageEnabled" :href="nextPageUrl" :value="`${t('reader.epub-chapter')} ${props.chapterNumber + 1}`" class="flex-row-reverse">
         <ShortArrowRightIcon />
       </PrimaryButton>
 			<div v-else></div>

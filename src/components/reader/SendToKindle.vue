@@ -9,7 +9,7 @@ import Description from '../system/Description.vue'
 import Input from '../system/Input.vue'
 import { useStaticAsset } from '@/utils/useStaticAsset'
 
-const props = defineProps([ 'story', 'visible' ])
+const props = defineProps([ 'metadata', 'visible' ])
 const emit = defineEmits([ 'hide' ])
 
 const t = useTranslation()
@@ -23,7 +23,7 @@ const cancelText = ref(t('story-card.cancel'))
 const kindleAddress = ref(cookies.get('kindle-address') ?? '')
 const altcha = ref(null)
 const sendToKindleButtonDisabled = ref(false)
-const domain = computed(() => import.meta.env.VITE_SEND_TO_KINDLE_DOMAIN)
+const domain = computed(() => import.meta.env.PUBLIC_SEND_TO_KINDLE_DOMAIN)
 
 const disableSendToKindleButton = computed(() => {
 	const primaryDisabler = sendToKindleButtonDisabled.value
@@ -38,7 +38,7 @@ const disableSendToKindleButton = computed(() => {
 	}
 })
 
-const sendToKindle = (to) => EpubService.sendAsEpub(props.story.title, props.story.chapters, t("reader.epub-chapter"), props.story.chapterTitles, props.story.tags, 'pl', to, altcha.value)
+const sendToKindle = (to) => EpubService.sendAsEpub(props.metadata, t("reader.epub-chapter"), 'pl', to, altcha.value)
 
 const onAltchaVerified = (token) => {
 	altcha.value = token
@@ -49,7 +49,7 @@ const handleSendingToKindle = () => {
     cancelSendingButtonDisabled.value = true
     okText.value = t('story-card.sending')
     const address = `${kindleAddress.value}@${domain.value}`
-    cookies.set('kindle-address', kindleAddress.value)
+    cookies.set('kindle-address', kindleAddress.value, { path: '/' })
 
     sendToKindle(address)
 		.then(x => {

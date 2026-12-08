@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ReaderDocument from '@/components/reader/ReaderDocument.vue'
+import { blogUrl } from '@/lib/content.js'
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog')
+	return posts.map(entry => ({ params: { id: entry.id }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const metadata = { ...entry.data, documentId: entry.id, charactersCount: entry.body?.length ?? 0 }
+---
+
+<BaseLayout title={metadata.title} description={metadata.description} image={`/img/${entry.id}.jpg`}>
+	<main class="pt-[10rem] pb-[5rem] px-[12rem] w-full bg-slate-50 space-y-10">
+		<Breadcrumbs locations={[{ name: 'Blog', target: '/blog/' }, { name: metadata.title, target: blogUrl(entry.id) }]} />
+		<ReaderDocument metadata={metadata} chapterNumber={1} showEnd={false}>
+			<Content />
+		</ReaderDocument>
+	</main>
+</BaseLayout>

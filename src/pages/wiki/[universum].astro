@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ViewHeader from '@/components/system/ViewHeader.vue'
+import WikiList from '@/components/wiki/WikiList.vue'
+import { getUniverses, wikiUrl } from '@/lib/content.js'
+
+export async function getStaticPaths() {
+	const universes = await getUniverses()
+	return universes.map(universe => ({ params: { universum: universe.universum }, props: { universe } }))
+}
+
+const { universe } = Astro.props
+---
+
+<BaseLayout title={universe.title} description={universe.description} image={`/img/${universe.cover}`}>
+	<GenericView>
+		<Breadcrumbs locations={[{ name: 'Codex', target: '/codex/' }, { name: universe.title, target: wikiUrl(universe.universum) }]} />
+		<ViewHeader title={universe.title} description={universe.description} />
+		<WikiList entries={universe.values} universum={universe.universum} />
+	</GenericView>
+</BaseLayout>

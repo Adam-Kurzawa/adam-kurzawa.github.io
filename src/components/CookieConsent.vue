@@ -1,26 +1,42 @@
 <script setup>
-import { ref } from "vue";
-import { addGtag } from "vue-gtag";
+import { onMounted, ref } from "vue";
+import { addGtag, configure } from "vue-gtag";
 import { useCookies } from '@vueuse/integrations/useCookies'
 import { useTranslation } from '@/utils/useTranslation'
 import Modal from "./system/Modal.vue"
 import Description from "./system/Description.vue"
 import { useStaticAsset } from "@/utils/useStaticAsset";
 
+// Każda podstrona to osobne załadowanie, więc Google Analytics włączamy przy każdym wejściu,
+// o ile użytkownik wcześniej zaakceptował cookies. Odsłonę strony gtag liczy sam.
+configure({
+    tagId: import.meta.env.PUBLIC_GTAG_ID,
+    initMode: 'manual'
+})
+
 const cookies = useCookies()
 const t = useTranslation()
+const cookieOptions = { path: '/', maxAge: 60 * 60 * 24 * 365 }
 
-const consent = cookies.get('cookies_consent')
-const open = ref(consent === undefined || consent === null)
+const open = ref(false)
+
+onMounted(() => {
+    const consent = cookies.get('cookies_consent')
+
+    if (consent === 'accepted_all')
+        addGtag()
+    else if (consent === undefined || consent === null)
+        open.value = true
+})
 
 const acceptAll = () => {
-    cookies.set('cookies_consent', 'accepted_all')
+    cookies.set('cookies_consent', 'accepted_all', cookieOptions)
     addGtag()
     open.value = false
 }
 
 const rejectOptional = () => {
-    cookies.set('cookies_consent', 'rejected_optional')
+    cookies.set('cookies_consent', 'rejected_optional', cookieOptions)
     open.value = false
 }
 </script>

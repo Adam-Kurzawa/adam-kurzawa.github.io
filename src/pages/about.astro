@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import AboutMe from '@/components/about/AboutMe.vue'
+---
+
+<BaseLayout title="O mnie">
+	<GenericView>
+		<Breadcrumbs class="mb-20" locations={[{ name: 'O mnie', target: '/about/' }]} />
+		<AboutMe />
+	</GenericView>
+</BaseLayout>

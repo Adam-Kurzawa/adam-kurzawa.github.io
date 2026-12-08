@@ -1,5 +1,5 @@
 export class AlternataClient {
-	static #host = import.meta.env.VITE_ALTERNATA_BFF_HOST
+	static #host = import.meta.env.PUBLIC_ALTERNATA_BFF_HOST
 
     static sendEmail(blob, fileName, recipient, altchaToken) {
 		const formData = new FormData()
@@ -11,7 +11,7 @@ export class AlternataClient {
 			body: formData,
 			headers: {
 				'X-Altcha-Token': altchaToken,
-				'X-Api-Key': import.meta.env.VITE_ALTERNATA_API_KEY
+				'X-Api-Key': import.meta.env.PUBLIC_ALTERNATA_API_KEY
 			}
 		})
 		.catch(err => {
@@ -36,7 +36,7 @@ export class AlternataClient {
 			headers: {
 				'Content-Type': 'application/json',
 				'X-Altcha-Token': altchaToken,
-				'X-Api-Key': import.meta.env.VITE_ALTERNATA_API_KEY
+				'X-Api-Key': import.meta.env.PUBLIC_ALTERNATA_API_KEY
 			}
 		})
 		.catch(err => {

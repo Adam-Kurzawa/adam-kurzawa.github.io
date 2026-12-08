@@ -8,7 +8,7 @@ const t = useTranslation()
 
 const altchaWidget = useTemplateRef('altcha-widget')
 
-const challengeUrl = computed(() => import.meta.env.VITE_ALTERNATA_BFF_HOST + '/challenge')
+const challengeUrl = computed(() => import.meta.env.PUBLIC_ALTERNATA_BFF_HOST + '/challenge')
 
 const onStateChange = (ev) => {
     if ('detail' in ev) {

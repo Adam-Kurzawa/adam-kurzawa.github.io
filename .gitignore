@@ -32,3 +32,6 @@ coverage
 
 .stash.js
 update-features.js
+
+# Astro
+.astro

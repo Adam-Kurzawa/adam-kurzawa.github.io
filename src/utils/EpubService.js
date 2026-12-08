@@ -1,44 +1,49 @@
 import { saveAs } from 'file-saver'
 import { AlternataClient } from './AlternataClient'
+import { storyChaptersJsonUrl } from '@/lib/urls.js'
 
+// Generuje ePub w przeglądarce (jEpub ładowany na stronach czytnika).
+// Treść rozdziałów pobiera z /story/<id>/chapters.json, generowanego przy buildzie.
 export class EpubService {
 
-    static saveAsEpub(title, chapters, chapterName, chapterTitles, tags, locale) {
-        return EpubService
-            .#generateEpub(title, chapters, chapterName, chapterTitles, tags, locale)
-            .then(blob => saveAs(blob, `${title}.epub`))
+    static async saveAsEpub(metadata, chapterName, locale) {
+        const blob = await EpubService.#generateEpub(metadata, chapterName, locale)
+        saveAs(blob, `${metadata.title}.epub`)
     }
 
-    static sendAsEpub(title, chapters, chapterName, chapterTitles, tags, locale, kindleMail, altchaToken) {
-        return EpubService
-            .#generateEpub(title, chapters, chapterName, chapterTitles, tags, locale)
-            .then(blob => AlternataClient.sendEmail(blob, title, kindleMail, altchaToken))
+    static async sendAsEpub(metadata, chapterName, locale, kindleMail, altchaToken) {
+        const blob = await EpubService.#generateEpub(metadata, chapterName, locale)
+        return AlternataClient.sendEmail(blob, metadata.title, kindleMail, altchaToken)
     }
 
-    static #generateEpub(title, chapters, chapterName, chapterTitles, tags, locale) {
+    static async #loadChapters(documentId) {
+        const response = await fetch(storyChaptersJsonUrl(documentId))
+        if (!response.ok)
+            throw new Error(`Nie udało się pobrać rozdziałów: ${response.status}`)
+        return (await response.json()).chapters
+    }
+
+    static async #generateEpub(metadata, chapterName, locale) {
+        const chapters = await EpubService.#loadChapters(metadata.documentId)
         const jepub = new jEpub()
-        let currentChapter = 1
 
         jepub.init({
             i18n: locale,
-            title: title,
-            author: 'Adam Kurzawa',
+            title: metadata.title,
+            author: metadata.author ?? 'Adam Kurzawa',
             publisher: 'Adam Kurzawa',
-            description: title,
-            tags: tags
+            description: metadata.description ?? metadata.title,
+            tags: metadata.tags ?? []
         })
 
         jepub.notes('Notes')
 
-        chapters.forEach(chapter => {
-            if(chapterTitles)
-                jepub.add(`${chapterName} ${currentChapter} - ${chapterTitles[currentChapter - 1]}`, chapter)
-            else
-                jepub.add(`${chapterName} ${currentChapter}`, chapter)
+        chapters.forEach((chapter, index) => {
+            const number = index + 1
+            const title = metadata.chapterTitles?.[index]
+            jepub.add(title ? `${chapterName} ${number} - ${title}` : `${chapterName} ${number}`, chapter)
+        })
 
-            currentChapter += 1
-        });
-        
         return jepub.generate('blob')
     }
 }

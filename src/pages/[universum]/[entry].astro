@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content'
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ReaderDocument from '@/components/reader/ReaderDocument.vue'
+import { getUniverses, codexUrl, wikiUrl } from '@/lib/content.js'
+
+// Hasło kodeksu: /<uniwersum>/<hasło>/, np. /doktryna_solarna/mars/
+export async function getStaticPaths() {
+	const [universes, entries] = await Promise.all([getUniverses(), getCollection('codex')])
+	const titles = Object.fromEntries(universes.map(u => [u.universum, u.title]))
+
+	return entries.map(entry => {
+		const [universum, name] = entry.id.split('/')
+		return { params: { universum, entry: name }, props: { entry, universum, universeTitle: titles[universum] } }
+	})
+}
+
+const { entry, universum, universeTitle } = Astro.props
+const { Content } = await render(entry)
+const metadata = { ...entry.data, documentId: entry.id, charactersCount: entry.body?.length ?? 0 }
+---
+
+<BaseLayout title={`${metadata.title} – ${universeTitle}`} description={metadata.description}>
+	<main class="pt-[10rem] pb-[5rem] px-[12rem] w-full bg-slate-50 space-y-10">
+		<Breadcrumbs locations={[
+			{ name: 'Codex', target: '/codex/' },
+			{ name: universeTitle, target: wikiUrl(universum) },
+			{ name: metadata.title, target: codexUrl(entry.id) }
+		]} />
+		<ReaderDocument metadata={metadata} chapterNumber={1} showEnd={false}>
+			<Content />
+		</ReaderDocument>
+	</main>
+</BaseLayout>

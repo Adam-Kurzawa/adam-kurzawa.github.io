@@ -2,29 +2,14 @@
 import { computed } from 'vue'
 import { useTranslation } from '@/utils/useTranslation'
 import Header1 from '../system/Header1.vue'
-import Header2 from '../system/Header2.vue'
-import { useGalleryStore } from '@/stores/gallery'
-import { numberify } from '@/utils/numberify'
 
-const props = defineProps([ 'metadata', 'htmlChapters', 'chapterNumber', 'font' ])
+// Renderowany statycznie. Treść rozdziału przychodzi przez slot (HTML z markdownu).
+// Krój i rozmiar czcionki ustawia wyspa Reader.vue na #reader-document.
+const props = defineProps([ 'metadata', 'chapterNumber', 'showEnd' ])
 
 const t = useTranslation()
-const galleryStore = useGalleryStore()
 
-const isLastPage = computed(() => props.chapterNumber === props.metadata.chaptersCount)
-
-const onClick = (event) => {
-	const target = event.target
-	if (!(target instanceof Element)) 
-		return
-
-	const img = target.closest('img')
-	if (!img) 
-		return
-
-	const src = img.getAttribute('src')
-	galleryStore.open([ src ])
-}
+const isLastPage = computed(() => props.showEnd !== false && props.chapterNumber === props.metadata.chaptersCount)
 </script>
 
 <template>
@@ -37,8 +22,8 @@ const onClick = (event) => {
 			</div>
 			<Header1 class="!mt-10" :value="props.metadata.title" />
 		</div>
-		<div id="reader-document" class="text-justify" :style="{ fontSize: `${props.font.size.value}rem`, fontFamily: props.font.family.value }">
-			<div v-html="props.htmlChapters[props.chapterNumber - 1]" @click="onClick"></div>
+		<div id="reader-document" class="text-justify" style="font-size: 1.25rem; font-family: 'Times New Roman'">
+			<div><slot></slot></div>
 		</div>
 		<Header1 v-if="isLastPage" class="w-full text-center !mt-10" :value="t('reader.theEnd')" />
 	</div>
@@ -56,15 +41,7 @@ const onClick = (event) => {
 	margin-left: 2rem;
 }
 
-#reader-document > div > pre:has(> code[class*="language-"]) {
-	background-color: lightgrey;
-	padding: 2rem;
-	border-radius: 0.5rem;
-	font-size: 80%;
-}
-
-#reader-document > div > pre:has(> code[class*="language-"]) {
-	background-color: lightgrey;
+#reader-document > div > pre {
 	padding: 2rem;
 	border-radius: 0.5rem;
 	font-size: 80%;

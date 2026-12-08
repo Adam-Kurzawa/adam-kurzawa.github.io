@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Reader from '@/components/reader/Reader.vue'
+import ReaderDocument from '@/components/reader/ReaderDocument.vue'
+import ReaderPageNavigation from '@/components/reader/ReaderPageNavigation.vue'
+import { getStories } from '@/lib/content.js'
+
+// Rozdział 1: /story/<id>/, kolejne: /story/<id>/<n>/
+export async function getStaticPaths() {
+	const stories = await getStories()
+
+	return stories.flatMap(({ metadata, chapters }) =>
+		chapters.map((entry, index) => ({
+			params: { id: metadata.documentId, chapter: index === 0 ? undefined : String(index + 1) },
+			props: { metadata, entry, chapterNumber: index + 1 }
+		}))
+	)
+}
+
+const { metadata, entry, chapterNumber } = Astro.props
+const { Content } = await render(entry)
+
+const chapterTitle = metadata.chapterTitles?.[chapterNumber - 1]
+const title = chapterNumber === 1
+	? metadata.title
+	: `${metadata.title} – ${chapterTitle ?? `rozdział ${chapterNumber}`}`
+---
+
+<BaseLayout title={title} description={metadata.description} image={`/img/${metadata.documentId}.jpg`}>
+	<Fragment slot="head">
+		<!-- jEpub i zależności: generowanie ePub w przeglądarce -->
+		<script is:inline src="/jszip.min.js"></script>
+		<script is:inline src="/ejs.min.js"></script>
+		<script is:inline src="/jepub.min.js"></script>
+	</Fragment>
+	<main class="flex items-center pt-[10rem] pb-[5rem] px-[12rem] w-full transition-all bg-slate-50">
+		<Reader client:only="vue" metadata={metadata} chapterNumber={chapterNumber} isEntryPage={chapterNumber === 1} />
+		<ReaderPageNavigation metadata={metadata} chapterNumber={chapterNumber}>
+			<ReaderDocument metadata={metadata} chapterNumber={chapterNumber}>
+				<Content />
+			</ReaderDocument>
+		</ReaderPageNavigation>
+	</main>
+</BaseLayout>

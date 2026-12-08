@@ -9,12 +9,12 @@ export const useFont = () => {
 
     const setFontSize = (size) => {
         const normalizedSize = Math.max(0.25, size)
-        cookies.set('font-size', normalizedSize)
+        cookies.set('font-size', normalizedSize, { path: '/' })
         fontSize.value = normalizedSize 
     }
 
     const setFontFamily = (font) => {
-        cookies.set('font-family', font)
+        cookies.set('font-family', font, { path: '/' })
         fontFamily.value = font
     }
 
