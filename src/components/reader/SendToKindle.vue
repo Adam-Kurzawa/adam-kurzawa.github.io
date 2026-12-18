@@ -1,6 +1,6 @@
 <script setup>
 import { useTranslation } from '@/utils/useTranslation'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { EpubService } from '@/utils/EpubService.js'
 import Altcha from './../Altcha.vue'
 import { useCookies } from '@vueuse/integrations/useCookies'
@@ -8,12 +8,18 @@ import Modal from '../system/Modal.vue'
 import Description from '../system/Description.vue'
 import Input from '../system/Input.vue'
 import { useStaticAsset } from '@/utils/useStaticAsset'
+import { useFeature } from '@/utils/useFeature'
+import FeatureDisabled from '../system/FeatureDisabled.vue'
 
 const props = defineProps([ 'metadata', 'visible' ])
 const emit = defineEmits([ 'hide' ])
 
 const t = useTranslation()
 const cookies = useCookies()
+
+// Okno jest tworzone przy każdym otwarciu (v-if w ReaderBar), więc stan sprawdzamy przy montowaniu.
+const { enabled: sendToKindleEnabled, refresh: refreshFeature } = useFeature('sendToKindle')
+onMounted(refreshFeature)
 
 const sendingToKindle = ref(false)
 const showSendingConfirmation = ref(0)
@@ -45,6 +51,9 @@ const onAltchaVerified = (token) => {
 }
 
 const handleSendingToKindle = () => {
+    if (!sendToKindleEnabled.value)
+        return
+
     sendingToKindle.value = true
     cancelSendingButtonDisabled.value = true
     okText.value = t('story-card.sending')
@@ -90,6 +99,7 @@ const handleSendingToKindle = () => {
         :yes="okText"
         :no="cancelText"
         :visibility="props.visible"
+        :yes-disabled="!sendToKindleEnabled"
         @close="emit('hide')"
         @accept="handleSendingToKindle"
 	>
@@ -101,6 +111,7 @@ const handleSendingToKindle = () => {
 			<img :src="useStaticAsset('failure.png')" />
 			<p>Wystąpił błąd!</p>
 		</div>
+		<FeatureDisabled v-else-if="!sendToKindleEnabled" :value="t('send-to-kindle.disabled')" />
 		<div v-else class="flex flex-col gap-4">
 			<div>
 				<Description :value="t('send-to-kindle.info.top')" />

@@ -1,6 +1,12 @@
 export class AlternataClient {
 	static #host = import.meta.env.PUBLIC_ALTERNATA_BFF_HOST
 
+	/** Przełączniki funkcji: `{ addComment, sendToKindle }`. */
+	static getFeatures() {
+		return fetch(`${this.#host}/features`, { cache: 'no-store' })
+			.then(response => response.ok ? response.json() : Promise.reject(response.status))
+	}
+
     static sendEmail(blob, fileName, recipient, altchaToken) {
 		const formData = new FormData()
 		formData.append("file", blob, `${fileName}.epub`)

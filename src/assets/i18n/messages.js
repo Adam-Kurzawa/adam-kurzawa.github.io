@@ -5,6 +5,7 @@ export const messages = {
         },
         "send-to-kindle": {
             "button": "Wyślij na Kindle",
+            "disabled": "Wysyłanie plików na Kindle jest chwilowo wyłączone. Spróbuj ponownie później.",
             "sucess": "YEY",
             "failure": "MEH",
             "info": {
@@ -131,6 +132,7 @@ export const messages = {
             "comments": {
                 "header": "Komentarze",
                 "empty-comments": "Brak komentarzy",
+                "disabled": "Dodawanie komentarzy jest chwilowo wyłączone. Spróbuj ponownie później.",
                 "amount-singular": "komentarz",
                 "amount-plural": "komentarze",
                 "new-comment-math-tcha-placeholder": "Odpowiedź na pytanie...",

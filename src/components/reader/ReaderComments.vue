@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useTranslation } from '@/utils/useTranslation'
 import { collection, onSnapshot } from 'firebase/firestore'
 import { firestore } from '@/firebase'
@@ -14,11 +14,17 @@ import Comment from '../system/Comment.vue'
 import { useNotificationStore } from '@/stores/notification'
 import PersonIcon from '../icons/PersonIcon.vue'
 import Input from '../system/Input.vue'
+import FeatureDisabled from '../system/FeatureDisabled.vue'
+import { useFeature } from '@/utils/useFeature'
 
 const props = defineProps([ 'visible', 'metadata' ])
 
 const t = useTranslation()
 const notificationStore = useNotificationStore()
+
+// Panel jest tworzony raz i potem tylko ukrywany, więc stan sprawdzamy przy każdym otwarciu.
+const { enabled: addCommentEnabled, refresh: refreshFeature } = useFeature('addComment')
+watch(() => props.visible, visible => { if (visible) refreshFeature() }, { immediate: true })
 
 // Komentarze czytane bezpośrednio z Firestore, na żywo.
 const commentsUnsorted = ref([])
@@ -117,7 +123,8 @@ const onSubmit = () => {
 					<Comment v-for="comment in comments" :key="comment.id" :name="comment.name" :timestamp="comment.createdAt" :value="comment.text" />
 				</div>
 				<div class="p-8 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800">
-					<div class="space-y-2">
+					<FeatureDisabled v-if="!addCommentEnabled" :value="t('reader.comments.disabled')" />
+					<div v-else class="space-y-2">
 						<Input placeholder="Twój pseudonim..." v-model="commentAuthor" type="text" required>
 							<template v-slot:prefix>
 								<PersonIcon class="text-slate-400 mx-4" />
