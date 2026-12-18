@@ -35,3 +35,6 @@ update-features.js
 
 # Astro
 .astro
+
+# Lokalne cache zależności (mise / npm)
+.npm-cache/

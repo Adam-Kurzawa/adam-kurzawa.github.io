@@ -1,0 +1,7 @@
+[tools]
+node = "24"
+
+[env]
+npm_config_cache = "{{config_root}}/.npm-cache"
+# Astro zapisuje ustawienia telemetrii w %APPDATA%\astro; wyłączona telemetria niczego tam nie tworzy
+ASTRO_TELEMETRY_DISABLED = "1"
