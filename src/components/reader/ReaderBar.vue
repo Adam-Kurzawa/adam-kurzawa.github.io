@@ -92,7 +92,7 @@ const share = () => {
 			</IconButton>
 		</div>
 		<div class="flex items-center gap-1 px-2 lg:px-4 border-l border-r border-slate-100 dark:border-slate-800 h-8 lg:mx-4">
-			<SecondaryButton :compact="true" :value="t('send-to-kindle.button')" @click="toogleKindleModalVisibility">
+			<SecondaryButton :compact="true" :value="t('send-to-kindle.button')" @click="toogleKindleModalVisibility()">
 				<SendIcon />
 			</SecondaryButton>
 			<IconButton @click="saveAsEpub" title="Pobierz ePub" aria-label="Pobierz ePub" class="!text-slate-600 dark:!text-slate-400">
