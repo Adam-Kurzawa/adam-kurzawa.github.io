@@ -22,9 +22,9 @@ export const messages = {
             "copy-error": "Nie udało się pobrać linku"
         },
         "alternata-card": {
-            "title": "Antologia \"Alternata\"",
+            "title": "Antologia \"Alternata 1.0\"",
             "subtitle": "Siedem opowiadań z innych światów",
-            "text": "Nordycka space opera, słowiańskie demony cyberprzestrzeni, pismo starsze niż Wszechświat, objawienie religijne na innej planecie... Debiutancki zbiór opowiadań przeniesie Was w świat skrzywionych rzeczywistości. Odwiedzicie przyszłość bliską i bardzo daleką. Zmienicie przyszłość Ziemi, człowieka, a nawet Układu Słonecznego. Zdecydujecie o losach marsjańskich kolonii oraz całego Chrześcijaństwa.",
+            "text": "Nordycka space opera, slavpunk pełen słowiańskich potworów, Rzym wśród gwiazd, inteligentne dinozaury, objawienie religijne na innej planecie... Debiutancki zbiór opowiadań przeniesie Was w świat skrzywionych rzeczywistości. Odwiedzicie przyszłość bliską i odległą o miliony lat. Staniecie u boku wikingów, piastowskich wojów, rzymskich pretorianów i kemeckich szpiegów. Zmienicie przyszłość Ziemi, człowieka, a nawet całej supergromady galaktyk. Zdecydujecie o losach marsjańskich kolonii, kosmicznych imperiów oraz całego Chrześcijaństwa.",
             "launch": "Premiera maj 2028",
             "read-more": "Przeczytaj fragment",
             "stories": {
@@ -34,11 +34,11 @@ export const messages = {
                 },
                 "laniakea": {
                     "title": "Krzyk pośród Laniakei",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "description": "Miliony lat w przyszłość wieczna wojna potomków ludzkości i bytów cyfrowych wstrząsa całą supergromadą Laniakea."
                 },
                 "slavic": {
-                    "title": "Slavpunk",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "title": "Nowa baśń",
+                    "description": "Slavpunk pełen słowiańskich potworów, w którym jedność z naturą jest tylko fasadą dla ludzkiej chciwości."
                 },
                 "solstice": {
                     "title": "Ares VI",
@@ -46,27 +46,27 @@ export const messages = {
                 },
                 "timestar": {
                     "title": "Gwiazda czasu",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "description": "Flota Zjednoczonej Rzeczpospolitej Polskiej napotyka kosmiczną anomalię i zaawansowanych technologicznie obcych. Komandor Michał Jan Podhorodecki staje przed trudnym wyborem, a część jego podkomendnych przejawia buntownicze nastroje."
                 },
                 "revelations": {
                     "title": "Konflikt objawień",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "description": "Odkrycie na odległej planecie może doprowadzić do nowej schizmy w Kościele Katolickim."
                 },
                 "dinoverse": {
                     "title": "Dinoverse",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "description": "Dinozaury ewoluowały. Łowczy bada tajemnicze śmierci w swoim stadzie."
                 },
                 "rome": {
-                    "title": "Wszystkie Gwiazdy Rzymu",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "title": "Wszystkie gwiazdy Rzymu",
+                    "description": "Senat, lud i wszystkie Ziemie rzymskie. Kwintus Kaliusz Fortis próbuje zapobiec zamachowi na życie cesarza."
                 },
                 "kemetverse": {
-                    "title": "Kemetverse Baa",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "title": "Tam, gdzie moje Ba",
+                    "description": "Dusza Ba kemeckiego żołnierza wędruje lata świetlne od Ziemi, na nietypową misję w służbie Żyjącego Horusa."
                 },
                 "piasts": {
-                    "title": "Piastowie na Marsie",
-                    "description": "Nostrud sunt adipisicing Lorem commodo ipsum. Ex magna adipisicing ullamco fugiat et sit minim eu Lorem ad irure et. adipisicing Lorem commodo ipsum."
+                    "title": "Czerwony kniaź",
+                    "description": "W piastowskich habitatach na Żeranie dochodzi do zamachu. Sprawę bada wiciądz Bojmir Jabłonow."
                 }
             }
         },

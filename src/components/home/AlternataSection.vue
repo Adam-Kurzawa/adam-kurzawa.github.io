@@ -34,19 +34,19 @@ const stories = ref([
         key: 'revelations'
     },
     {
-        cover: useStaticAsset('timestar.jpg'),
+        cover: useStaticAsset('dinoverse.jpg'),
         key: 'dinoverse'
     },
     {
-        cover: useStaticAsset('timestar.jpg'),
+        cover: useStaticAsset('rome.jpg'),
         key: 'rome'
     },
     {
-        cover: useStaticAsset('timestar.jpg'),
+        cover: useStaticAsset('kemetverse.jpg'),
         key: 'kemetverse'
     },
     {
-        cover: useStaticAsset('timestar.jpg'),
+        cover: useStaticAsset('piasts.jpg'),
         key: 'piasts'
     }
 ])

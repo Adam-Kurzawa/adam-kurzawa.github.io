@@ -11,7 +11,7 @@ const props = defineProps([ 'title', 'img', 'description' ])
         <div class="aspect-[4/5] rounded-[0.8rem] overflow-hidden mb-4 relative">
             <img :alt="props.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" :src="props.img">
             <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <SecondaryButton value="Czytaj">
+                <SecondaryButton value="Czytaj fragment">
                     <OpenBookIcon />
                 </SecondaryButton>
             </div>
