@@ -7,15 +7,13 @@ export class AlternataClient {
 			.then(response => response.ok ? response.json() : Promise.reject(response.status))
 	}
 
-    static sendEmail(blob, fileName, recipient, altchaToken) {
-		const formData = new FormData()
-		formData.append("file", blob, `${fileName}.epub`)
-		formData.append("recipient", recipient)
-
+	/** BFF wysyła na Kindle własny plik EPUB opowiadania; strona podaje tylko jego ID. */
+	static sendToKindle(storyId, recipient, altchaToken) {
 		return fetch(`${this.#host}/send-email`, {
 			method: "POST",
-			body: formData,
+			body: JSON.stringify({ storyId, recipient }),
 			headers: {
+				'Content-Type': 'application/json',
 				'X-Altcha-Token': altchaToken,
 				'X-Api-Key': import.meta.env.PUBLIC_ALTERNATA_API_KEY
 			}

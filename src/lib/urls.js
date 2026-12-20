@@ -1,6 +1,7 @@
 // Adresy stron. Czyste funkcje: można ich używać zarówno w .astro, jak i w wyspach Vue.
 export const storyUrl = (id, chapter = 1) => chapter === 1 ? `/story/${id}/` : `/story/${id}/${chapter}/`
-export const storyChaptersJsonUrl = (id) => `/story/${id}/chapters.json`
+// EPUB-y przygotowane ręcznie i serwowane przez BFF (alternata-bff, zasoby epub/<id>.epub)
+export const epubUrl = (id) => `${import.meta.env.PUBLIC_ALTERNATA_BFF_HOST}/epub/${encodeURIComponent(id)}`
 export const blogUrl = (id) => `/blog/${id}/`
 export const codexUrl = (id) => `/${id}/`  // id = "<uniwersum>/<hasło>"
 export const wikiUrl = (universum) => `/wiki/${universum}/`

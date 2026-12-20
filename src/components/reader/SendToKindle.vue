@@ -1,7 +1,7 @@
 <script setup>
 import { useTranslation } from '@/utils/useTranslation'
 import { computed, onMounted, ref } from 'vue'
-import { EpubService } from '@/utils/EpubService.js'
+import { AlternataClient } from '@/utils/AlternataClient.js'
 import Altcha from './../Altcha.vue'
 import { useCookies } from '@vueuse/integrations/useCookies'
 import Modal from '../system/Modal.vue'
@@ -44,7 +44,7 @@ const disableSendToKindleButton = computed(() => {
 	}
 })
 
-const sendToKindle = (to) => EpubService.sendAsEpub(props.metadata, t("reader.epub-chapter"), 'pl', to, altcha.value)
+const sendToKindle = (to) => AlternataClient.sendToKindle(props.metadata.documentId, to, altcha.value)
 
 const onAltchaVerified = (token) => {
 	altcha.value = token

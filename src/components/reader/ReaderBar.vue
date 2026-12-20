@@ -1,6 +1,6 @@
 <script setup>
 import { defineAsyncComponent, onMounted, ref } from 'vue'
-import { EpubService } from '@/utils/EpubService.js'
+import { epubUrl } from '@/lib/urls.js'
 import { useTranslation } from '@/utils/useTranslation'
 import { useUrl } from '@/utils/useUrl'
 // Okno Kindle ciągnie Altchę: ładujemy je dopiero przy pierwszym otwarciu.
@@ -64,9 +64,7 @@ onMounted(() => {
 	}
 })
 
-const saveAsEpub = () => EpubService
-	.saveAsEpub(props.metadata, t("reader.epub-chapter"), 'pl')
-	.catch(() => notificationStore.error('Nie udało się wygenerować pliku ePub'))
+const epubHref = epubUrl(props.metadata.documentId)
 
 const share = () => {
 	navigator.share({
@@ -95,7 +93,7 @@ const share = () => {
 			<SecondaryButton :compact="true" :value="t('send-to-kindle.button')" @click="toogleKindleModalVisibility()">
 				<SendIcon />
 			</SecondaryButton>
-			<IconButton @click="saveAsEpub" title="Pobierz ePub" aria-label="Pobierz ePub" class="!text-slate-600 dark:!text-slate-400">
+			<IconButton :href="epubHref" title="Pobierz ePub" aria-label="Pobierz ePub" class="!text-slate-600 dark:!text-slate-400">
 				<DownloadIcon />
 			</IconButton>
 			<IconButton @click="share" title="Udostępnij" aria-label="Udostępnij" class="!text-slate-600 dark:!text-slate-400">

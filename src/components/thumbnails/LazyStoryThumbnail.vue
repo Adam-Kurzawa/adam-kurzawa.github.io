@@ -4,6 +4,7 @@ import StoryThumbnail from './StoryThumbnail.vue'
 import { useStaticAsset } from '@/utils/useStaticAsset'
 import { numberify } from '@/utils/numberify'
 import { showAudioPlayer } from '@/lib/flags.js'
+import { epubUrl } from '@/lib/urls.js'
 
 const props = defineProps([ 'metadata' ])
 
@@ -18,6 +19,7 @@ const listenTo = () => {
 <template>
     <StoryThumbnail :title="props.metadata.title" 
                     :href="props.metadata.href"
+                    :epub-href="epubUrl(props.metadata.documentId)"
                     :img="imageSrc"
                     :publication-date="props.metadata.publicationDate" 
                     :description="props.metadata.description" 

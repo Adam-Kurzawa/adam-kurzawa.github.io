@@ -15,7 +15,7 @@ import Stats from '../system/Stats.vue';
 import Tag from '../system/Tag.vue';
 import { youTubeUrl } from '@/lib/urls.js';
 
-const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio', 'audioOnYouTube' ])
+const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'chaptersCount', 'charactersCount', 'description', 'audio', 'audioOnYouTube', 'epubHref' ])
 </script>
 
 <template>
@@ -48,7 +48,7 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                         <HeadphonesIcon />
                     </PrimaryButton>
                     <div class="flex gap-2">
-                        <IconButton @click="$emit('download')" title="Pobierz ePub" aria-label="Pobierz ePub">
+                        <IconButton :href="props.epubHref" title="Pobierz ePub" aria-label="Pobierz ePub">
                             <DownloadIcon />
                         </IconButton>
                         <IconButton @click="$emit('share')" title="Udostępnij" aria-label="Udostępnij">
