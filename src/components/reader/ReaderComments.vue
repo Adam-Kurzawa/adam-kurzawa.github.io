@@ -30,6 +30,9 @@ watch(() => props.visible, visible => { if (visible) refreshFeature() }, { immed
 const commentsUnsorted = ref([])
 const comments = computed(() => commentsUnsorted.value.toSorted((a, b) => b.createdAt - a.createdAt))
 
+// 1 komentarz, 2–4 komentarze, 5 komentarzy.
+const plural = new Intl.PluralRules('pl')
+
 let unsubscribe = null
 
 onMounted(() => {
@@ -92,8 +95,7 @@ const onSubmit = () => {
 				<div class="p-5 md:p-8 flex justify-between items-center">
 					<div>
 						<Header3 class="mt-2" value="Komentarze" />
-						<p v-if="comments.length === 1" class="!text-xs font-bold !uppercase tracking-widest text-blue-600 mt-1">{{ `${comments.length} ${t('reader.comments.amount-singular')}` }}</p>
-						<p v-else-if="comments.length > 1" class="!text-xs font-bold !uppercase tracking-widest text-blue-600 mt-1">{{ `${comments.length} ${t('reader.comments.amount-plural')}` }}</p>
+						<p v-if="comments.length > 0" class="!text-xs font-bold !uppercase tracking-widest text-blue-600 mt-1">{{ comments.length }} {{ t(`reader.comments.amount.${plural.select(comments.length)}`) }}</p>
 					</div>
 					<IconButton @click="$emit('close-comments')">
 						<CloseIcon />
