@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
+import ViewHeader from '@/components/system/ViewHeader.vue'
+import Header2 from '@/components/system/Header2.vue'
+
+// Treść opisuje faktyczne działanie strony i alternata-bff. Zmieniasz cookies, usługi zewnętrzne
+// albo zapis danych? Popraw też ten tekst i datę.
+const UPDATED = '22 grudnia 2026'
+const EMAIL = 'the.alternata@gmail.com'
+
+const cookies = [
+	['cookies_consent', 'Twoja decyzja w sprawie cookies analitycznych', 'rok'],
+	['font-size, font-family', 'wielkość i krój czcionki w czytniku', 'rok'],
+	['…_scroll, …_chapter', 'zapamiętane miejsce czytania, osobno dla każdego opowiadania', 'rok'],
+	['kindle-address', 'nazwa Twojej skrzynki Kindle, żeby nie wpisywać jej ponownie', 'do zamknięcia przeglądarki'],
+	['sorting, codexGrouping', 'sortowanie opowiadań i układ haseł Kodeksu', 'do zamknięcia przeglądarki'],
+	['theme (pamięć przeglądarki)', 'jasny lub ciemny wygląd strony', 'do wyczyszczenia danych przeglądarki'],
+	['_ga, _ga_…', 'statystyki Google Analytics, tylko za Twoją zgodą', 'do 2 lat']
+]
+---
+
+<BaseLayout title="Polityka prywatności" description="Jakie dane zbiera strona Alternata, po co i komu są przekazywane.">
+	<GenericView>
+		<Breadcrumbs class="mb-20" locations={[{ name: 'Polityka prywatności', target: '/polityka-prywatnosci/' }]} />
+		<ViewHeader title="Polityka prywatności" description="Jakie dane zbiera Alternata, po co i komu są przekazywane. Do czytania opowiadań nie musisz podawać żadnych danych ani zakładać konta." />
+		<div class="policy max-w-3xl space-y-14">
+			<section>
+				<Header2 value="Administrator danych" />
+				<p>Administratorem danych jest Adam Kurzawa, autor strony adamkurzawa.pl. W sprawach prywatności napisz na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+			</section>
+
+			<section>
+				<Header2 value="Komentarze" />
+				<p>Gdy dodajesz komentarz, zapisuję pseudonim, treść, datę i opowiadanie, którego dotyczy. Pseudonim i treść są widoczne publicznie, więc nie podawaj w nich danych, których nie chcesz ujawniać.</p>
+				<p>Komentarze są automatycznie sprawdzane pod kątem wulgaryzmów, linków i spamu. Zatrzymany komentarz nie jest publikowany, tylko trafia do mnie e-mailem i czeka na moją decyzję.</p>
+				<p>Podstawą jest mój prawnie uzasadniony interes: prowadzenie dyskusji o opowiadaniach i ochrona jej przed nadużyciami (art. 6 ust. 1 lit. f RODO). Komentarze przechowuję, dopóki ich nie usunę. Możesz poprosić o usunięcie swojego.</p>
+			</section>
+
+			<section>
+				<Header2 value="Wysyłka na Kindle" />
+				<p>Gdy wysyłasz opowiadanie na Kindle, używam podanego adresu tylko do wysłania tego pliku. Nie trafia on do bazy danych strony ani na listę mailingową. Kopia wysłanej wiadomości, razem z adresem, zostaje w skrzynce {EMAIL}, dopóki jej nie usunę. Możesz poprosić o jej usunięcie.</p>
+				<p>Podstawą jest wykonanie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO). Bez adresu nie da się wysłać pliku, ale nadal możesz czytać na stronie.</p>
+			</section>
+
+			<section>
+				<Header2 value="Korespondencja" />
+				<p>Jeśli do mnie napiszesz, użyję Twojego adresu i treści wiadomości, żeby odpowiedzieć (art. 6 ust. 1 lit. f RODO).</p>
+			</section>
+
+			<section>
+				<Header2 value="Statystyki" />
+				<p>Za Twoją zgodą strona korzysta z Google Analytics, żeby sprawdzać między innymi liczbę wizyt i kraje, z których pochodzą (art. 6 ust. 1 lit. a RODO). Bez zgody Google Analytics się nie uruchamia.</p>
+				<p>Zgodę możesz wycofać w każdej chwili: usuń w przeglądarce pliki cookie tej strony, a przy następnej wizycie wybierz „Odrzuć opcjonalne”.</p>
+				<p>Niezależnie od tego liczę, ile razy każde opowiadanie wysłano na Kindle. Ten licznik nie zawiera danych czytelników.</p>
+			</section>
+
+			<section>
+				<Header2 value="Cookies i pamięć przeglądarki" />
+				<ul>
+					{cookies.map(([name, purpose, time]) => <li><strong>{name}</strong>: {purpose}. Czas: {time}.</li>)}
+				</ul>
+				<p>Wszystkie poza Google Analytics służą tylko zapamiętaniu Twoich ustawień. Możesz je usunąć w ustawieniach przeglądarki.</p>
+			</section>
+
+			<section>
+				<Header2 value="Kto jeszcze przetwarza dane" />
+				<p>Strona korzysta z usług zewnętrznych. Jak przy każdym połączeniu z internetem, ich dostawcy widzą Twój adres IP i podstawowe dane przeglądarki.</p>
+				<ul>
+					<li><strong>GitHub Pages</strong>: hosting strony.</li>
+					<li><strong>Render</strong>: serwer, który obsługuje komentarze, pliki EPUB i wysyłkę na Kindle.</li>
+					<li><strong>Google</strong>: baza komentarzy (Firebase), czcionki (Google Fonts), wysyłka e-maili (Gmail) i, za Twoją zgodą, statystyki (Google Analytics).</li>
+					<li><strong>Amazon</strong>: odbiera pliki wysłane na Twój adres Kindle.</li>
+					<li><strong>Unsplash</strong>: część zdjęć na stronie.</li>
+				</ul>
+				<p>Linki do audiobooków prowadzą do YouTube, a niektóre opowiadania do innych portali. Obowiązują tam zasady tych serwisów.</p>
+				<p>Część dostawców ma siedzibę w Stanach Zjednoczonych, więc dane mogą być przekazywane poza Europejski Obszar Gospodarczy, na zasadach opisanych w dokumentach tych dostawców. Nie sprzedaję danych i nie używam ich do reklam ani profilowania.</p>
+			</section>
+
+			<section>
+				<Header2 value="Dostęp do konta Google" />
+				<p>Aplikacja „Alternata” wysyła e-maile przez Gmail API z własnej skrzynki strony, {EMAIL}. Ma tylko uprawnienie do wysyłania wiadomości, więc nie może ich czytać ani usuwać. Czytelników nie prosi o logowanie ani o dostęp do ich kont Google.</p>
+			</section>
+
+			<section>
+				<Header2 value="Twoje prawa" />
+				<p>Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie, ograniczenie przetwarzania lub przeniesienie, a także sprzeciwić się ich przetwarzaniu. Wystarczy wiadomość na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Komentarze nie są powiązane z kontem, więc podaj opowiadanie, pseudonim i przybliżoną datę.</p>
+				<p>Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (<a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>).</p>
+			</section>
+
+			<p>Ostatnia zmiana: {UPDATED}</p>
+		</div>
+	</GenericView>
+</BaseLayout>
+
+<style>
+	@reference "../assets/base.css";
+
+	.policy p,
+	.policy li {
+		@apply text-base md:text-lg font-light leading-relaxed text-slate-600 dark:text-slate-400;
+	}
+
+	.policy section > p,
+	.policy section > ul {
+		@apply mt-4 mb-0;
+	}
+
+	.policy ul {
+		@apply list-disc pl-5 space-y-2;
+	}
+
+	.policy strong {
+		@apply font-semibold text-slate-900 dark:text-white;
+	}
+
+	.policy p a {
+		@apply text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-4 transition-colors;
+	}
+</style>

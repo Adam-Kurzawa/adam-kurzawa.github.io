@@ -25,6 +25,7 @@ export async function getStories() {
 				documentType: 'story',
 				href: storyUrl(story.id),
 				chaptersCount: own.length,
+				chaptersCharacters: own.map(c => c.body?.length ?? 0),
 				charactersCount: own.reduce((sum, c) => sum + (c.body?.length ?? 0), 0),
 				chapterTitles: titles.some(Boolean) ? titles : undefined
 			},

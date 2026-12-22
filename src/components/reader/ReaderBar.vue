@@ -7,7 +7,7 @@ import { useUrl } from '@/utils/useUrl'
 const SendToKindle = defineAsyncComponent(() => import('./SendToKindle.vue'))
 import { useCookies } from '@vueuse/integrations/useCookies'
 import SecondaryButton from '../system/SecondaryButton.vue'
-import ChaptersIcon from '../icons/ChaptersIcon.vue'
+import ReaderChapters from './ReaderChapters.vue'
 import CommentIcon from '../icons/CommentIcon.vue'
 import DownloadIcon from '../icons/DownloadIcon.vue'
 import SendIcon from '../icons/SendIcon.vue'
@@ -82,9 +82,7 @@ const share = () => {
 	<SendToKindle v-if="kindleModalOpen" :metadata="props.metadata" :visible="kindleModalOpen" @hide="toogleKindleModalVisibility" />
 	<div class="flex flex-wrap fixed justify-center items-center bg-white dark:bg-slate-900 py-3 lg:py-8 top-20 lg:top-[6rem] w-full gap-x-2 gap-y-3 lg:gap-8 left-0 z-40 shadow-lg">
 		<div class="flex items-center gap-2">
-			<SecondaryButton :compact="true" value="Rozdziały" @click="$emit('show-chapters')">
-				<ChaptersIcon />
-			</SecondaryButton>
+			<ReaderChapters :metadata="props.metadata" :chapter-number="props.chapterNumber" />
 			<SecondaryButton :compact="true" :value="t('reader.comments.header')" @click="$emit('show-comments')" >
 				<CommentIcon />
 			</SecondaryButton>

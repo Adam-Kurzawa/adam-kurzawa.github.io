@@ -40,11 +40,12 @@ const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicati
                     <PrimaryButton value="Czytaj" :href="props.href">
                         <OpenBookIcon />
                     </PrimaryButton>
-                    <!-- audioOnYouTube: przycisk otwiera YouTube w nowej karcie; bez tego odpala odtwarzacz na stronie -->
-                    <PrimaryButton v-if="props.audio && props.audioOnYouTube" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
+                    <!-- audioOnYouTube: przycisk otwiera YouTube w nowej karcie; bez tego odpala odtwarzacz na stronie.
+                         Od xl przyciski są dosunięte do prawej, więc „Słuchaj” idzie na początek: „Czytaj” zostaje w jednej kolumnie na całej liście. -->
+                    <PrimaryButton v-if="props.audio && props.audioOnYouTube" class="xl:order-first" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
                         <HeadphonesIcon />
                     </PrimaryButton>
-                    <PrimaryButton v-else-if="props.audio" value="Słuchaj" @click="$emit('listen-to')">
+                    <PrimaryButton v-else-if="props.audio" class="xl:order-first" value="Słuchaj" @click="$emit('listen-to')">
                         <HeadphonesIcon />
                     </PrimaryButton>
                     <div class="flex gap-2">

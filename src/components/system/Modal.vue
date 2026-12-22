@@ -1,4 +1,5 @@
 <script setup>
+// Bez `yes` okno ma tylko przycisk zamknięcia.
 import CloseIcon from '../icons/CloseIcon.vue'
 import Header3 from './Header3.vue'
 import IconButton from './IconButton.vue'
@@ -22,7 +23,7 @@ const props = defineProps([ 'title', 'no', 'yes', 'visibility', 'yesDisabled' ])
             </div>
             <div class="px-5 md:px-8 py-4 md:py-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                 <SecondaryButton :value="props.no" @click="$emit('close')"></SecondaryButton>
-                <PrimaryButton :value="props.yes" :disabled="props.yesDisabled" @click="$emit('accept')"></PrimaryButton>
+                <PrimaryButton v-if="props.yes" :value="props.yes" :disabled="props.yesDisabled" @click="$emit('accept')"></PrimaryButton>
             </div>
         </div>
         <div class="absolute inset-0 -z-10"></div>

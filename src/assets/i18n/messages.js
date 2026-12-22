@@ -6,14 +6,23 @@ export const messages = {
         "send-to-kindle": {
             "button": "Wyślij na Kindle",
             "disabled": "Wysyłanie plików na Kindle jest chwilowo wyłączone. Spróbuj ponownie później.",
-            "sucess": "YEY",
-            "failure": "MEH",
-            "info": {
-                "top": "Aby wysłać plik na swoje urządzenie Kindle musisz:",
-                "a": "a) podać adres email swojej skrzynki Kindle,",
-                "b1": "b) wpisać mój adres email",
-                "b2": "jako zaufany adres na stronie Amazonu",
-                "bottom": "Więcej informacji na abc."
+            "success": "Wysłano plik!",
+            "success-hint": "Jeśli nie dotrze na Kindle, sprawdź, czy mój adres jest na liście zaufanych nadawców w Amazonie, i wyślij plik ponownie.",
+            "failure": "Wystąpił błąd!",
+            "sender": {
+                "title": "1. Dodaj mój adres w Amazonie",
+                "description": "Wystarczy zrobić to raz. Bez tego Amazon odrzuci plik.",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano",
+                "copy-error": "Nie udało się skopiować. Zaznacz adres i skopiuj go ręcznie.",
+                "open": "Otwórz ustawienia Amazona",
+                "steps": "Wejdź w „Preferences”, potem „Personal Document Settings”. Pod „Approved Personal Document E-mail List” kliknij „Add a new approved e-mail address” i wklej mój adres.",
+                "other-store": "Przycisk otwiera amazon.com. Jeśli Twój Kindle jest przypisany do innego sklepu, np. amazon.de, zaloguj się tam i wejdź w „Manage Your Content and Devices”."
+            },
+            "recipient": {
+                "title": "2. Wpisz adres swojego Kindle",
+                "description": "Znajdziesz go w tym samym miejscu, w „Personal Document Settings”.",
+                "placeholder": "Adres Twojego Kindle"
             }
         },
         "page-not-found": "Coś jest nie tegez... Strona o podanym adresie nie istnieje!",
@@ -75,7 +84,7 @@ export const messages = {
             "see-all": "Zobacz wszystkie opowiadania"
         },
         "story-card": {
-            "send": "Wyslij plik",
+            "send": "Wyślij plik",
             "cancel": "Anuluj",
             "close": "Zamknij",
             "sending": "Trwa wysyłanie",
@@ -219,7 +228,7 @@ export const messages = {
         },
         "copyrights": {
             "arr": "Wszelkie prawa zastrzeżone. Strona i jej zawartość są własnością Adama Kurzawy i objęte pełnymi prawami autorskimi. Nieautoryzowane rozpowszechnianie w jakimkolwiek celu jest ściśle zabronione.",
-            "cookies": "Strona wykorzystuje Google Analytics do zbierania danych na temat ilości wizyt i krajów pochodzenia adresu IP. Wszystkie dane są przetwarzane przez Google i usługę Google Analytics. Ta strona nie zbiera ani nie przechowuje danych w inny sposób."
+            "privacy": "Polityka prywatności"
         },
         "cookies": {
             "accept": "Zaakceptuj wszystkie",
