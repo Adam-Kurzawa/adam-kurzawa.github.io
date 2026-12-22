@@ -13,20 +13,23 @@ interface Props {
 	title?: string
 	description?: string
 	image?: string
+	/** Widoczna także w trybie „Strona w budowie” (PUBLIC_HIDE_CONTENT). */
+	alwaysVisible?: boolean
 }
 
 const SITE_TITLE = 'Alternata - blog Adama Kurzawy'
 const {
 	title,
 	description = 'Autorski blog sci-fi Adama Kurzawy: opowiadania, uniwersa i artykuły.',
-	image
+	image,
+	alwaysVisible = false
 } = Astro.props
 
 const pageTitle = title ? `${title} | Alternata` : SITE_TITLE
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = image ? new URL(image, Astro.site) : undefined
 
-const hideContent = import.meta.env.PUBLIC_HIDE_CONTENT === 'true'
+const hideContent = import.meta.env.PUBLIC_HIDE_CONTENT === 'true' && !alwaysVisible
 ---
 
 <!doctype html>
