@@ -22,6 +22,8 @@ const stories = defineCollection({
 		author: z.string().default('Adam Kurzawa'),
 		publicationDate,
 		series: z.string().optional(),
+		// ISBN wydania EPUB, taki jak w pliku epub (z myślnikami); bez niego lista nie pokazuje pola
+		isbn: z.string().regex(/^97[89](-\d+){4}$/, 'ISBN musi mieć format 978-83-985421-0-4').optional(),
 		youTubeVideoId: z.string().optional(),
 		// true: „Słuchaj” na liście otwiera YouTube zamiast odtwarzacza na stronie
 		audioOnYouTube: z.boolean().default(false),

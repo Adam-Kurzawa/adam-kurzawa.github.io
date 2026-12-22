@@ -22,6 +22,7 @@ const listenTo = () => {
                     :epub-href="epubUrl(props.metadata.documentId)"
                     :img="imageSrc"
                     :publication-date="props.metadata.publicationDate" 
+                    :isbn="props.metadata.isbn"
                     :description="props.metadata.description" 
                     :audio="props.metadata.youTubeVideoId"
                     :audio-on-you-tube="props.metadata.audioOnYouTube || !showAudioPlayer"

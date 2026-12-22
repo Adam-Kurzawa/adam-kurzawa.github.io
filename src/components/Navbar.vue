@@ -70,7 +70,7 @@ const t = useTranslation()
 }
 
 .logo:hover {
-  color: #3c89e8;
+  color: var(--color-blue-600);
 }
 
 @media (max-width: 1023px) {
