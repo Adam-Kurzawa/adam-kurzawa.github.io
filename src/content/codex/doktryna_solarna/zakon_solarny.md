@@ -1,20 +1,10 @@
 ---
 title: "Zakon Solarny"
-description: "Instytucja"
+description: "Organizacja"
 author: "Adam Kurzawa"
-publicationDate: "01.05.2025"
-#series
-#chapterTitles
-#youTubeVideoId
+publicationDate: "21.12.2026"
 tags: []
 ---
 
-To jest część 1
-
-***
-
-To jest część 1
-
-***
-
-To jest część 1
+Zakon Solarny - organizacja zrzeszająca psioników i regulująca ich działania, regulująca Kult Solarny, dbająca o przestrzeganie Doktryny Solarnej przez władze.\
+Siedziba: Zamek Tysiąca Promieni, miasto Raxa, Mars.

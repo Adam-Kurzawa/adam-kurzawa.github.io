@@ -18,6 +18,6 @@ const { universe } = Astro.props
 	<GenericView>
 		<Breadcrumbs locations={[{ name: 'Codex', target: '/codex/' }, { name: universe.title, target: wikiUrl(universe.universum) }]} />
 		<ViewHeader title={universe.title} description={universe.description} />
-		<WikiList entries={universe.values} universum={universe.universum} />
+		<WikiList client:load entries={universe.values} universum={universe.universum} />
 	</GenericView>
 </BaseLayout>

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Breadcrumbs from '@/components/system/Breadcrumbs.vue'
 import ReaderDocument from '@/components/reader/ReaderDocument.vue'
+import CodexDocument from '@/components/codex/CodexDocument.vue'
 import { getUniverses, codexUrl, wikiUrl } from '@/lib/content.js'
 
 // Hasło kodeksu: /<uniwersum>/<hasło>/, np. /doktryna_solarna/mars/
@@ -29,6 +30,7 @@ const metadata = { ...entry.data, documentId: entry.id, charactersCount: entry.b
 			{ name: universeTitle, target: wikiUrl(universum) },
 			{ name: metadata.title, target: codexUrl(entry.id) }
 		]} />
+		<CodexDocument client:only="vue" />
 		<ReaderDocument metadata={metadata} chapterNumber={1} showEnd={false}>
 			<Content />
 		</ReaderDocument>

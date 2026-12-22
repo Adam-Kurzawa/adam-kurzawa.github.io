@@ -1,7 +1,6 @@
 <script setup>
 import Description from '../system/Description.vue';
-import LargeButton from '../system/LargeButton.vue';
-import PersonIcon from '../icons/PersonIcon.vue';
+import CodexEntryLink from './CodexEntryLink.vue';
 import OpenBookIcon from '../icons/OpenBookIcon.vue';
 import ArrowRightIcon from '../icons/ArrowRightIcon.vue';
 
@@ -35,9 +34,7 @@ const props = defineProps([ 'universum', 'href', 'cover', 'logo', 'index', 'desc
                 </div>
                 <div class="lg:w-2/5">
                     <div class="flex flex-col gap-4">
-                        <LargeButton v-for="value in props.links.slice(0, 5)" :key="value.documentId" :href="value.href" :title="value.title" :description="value.description">
-                            <PersonIcon class="!m-3 group-hover/btn:scale-120 transition-transform" />
-                        </LargeButton>
+                        <CodexEntryLink v-for="value in props.links.slice(0, 5)" :key="value.documentId" :href="value.href" :title="value.title" :kind="value.description" />
                     </div>
                 </div>
             </div>

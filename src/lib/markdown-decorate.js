@@ -4,7 +4,7 @@ import { H1_STYLE, H2_STYLE, H3_STYLE, H4_STYLE } from '../components/system/hea
 // Dokłada klasy Tailwinda do HTML-a z markdownu: przy buildzie robi to samo,
 // co wcześniej useMarkdown.js robił w przeglądarce.
 
-const IMG = 'cursor-pointer transition-all rounded-[0.5rem] hover:bg-slate-200/50 hover:scale-110'
+const IMG = 'cursor-zoom-in rounded-[0.5rem] transition-opacity hover:opacity-90'
 const THEAD = 'bg-slate-50 text-slate-600 !text-base !font-bold !uppercase tracking-wider font-inter border-t border-t-slate-200 border-b border-b-slate-200 border-l border-l-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-t-slate-700 dark:border-b-slate-700 dark:border-l-slate-700'
 const TR = 'border-l border-l-slate-200 dark:border-l-slate-700'
 const TH = 'border-r border-r-slate-200 dark:border-r-slate-700 py-2 px-4'
@@ -21,6 +21,13 @@ function addClasses(node, ctx, classes) {
 function startsWithDash(p) {
 	const first = p.children?.[0]
 	return first?.type === 'text' && first.value.startsWith('–')
+}
+
+// Akapit z samych grafik (osadzenia z wikipedii): bez wcięcia, grafiki w wyśrodkowanym rzędzie.
+function onlyImages(p) {
+	const children = p.children ?? []
+	return children.some(c => c.tagName === 'img')
+		&& children.every(c => c.tagName === 'img' || (c.type === 'text' && c.value.trim() === ''))
 }
 
 export const markdownDecorate = {
@@ -44,7 +51,8 @@ export const markdownDecorate = {
 		{
 			filter: [ 'p' ],
 			visit(node, ctx) {
-				if (!startsWithDash(node)) addClasses(node, ctx, 'indent-8')
+				if (onlyImages(node)) addClasses(node, ctx, 'image-row')
+				else if (!startsWithDash(node)) addClasses(node, ctx, 'indent-8')
 			}
 		},
 		{

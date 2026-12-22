@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { epubUrl } from '@/lib/urls.js'
 import { useTranslation } from '@/utils/useTranslation'
 import { useUrl } from '@/utils/useUrl'
@@ -12,6 +12,7 @@ import CommentIcon from '../icons/CommentIcon.vue'
 import DownloadIcon from '../icons/DownloadIcon.vue'
 import SendIcon from '../icons/SendIcon.vue'
 import ShareIcon from '../icons/ShareIcon.vue'
+import ShortArrowRightIcon from '../icons/ShortArrowRightIcon.vue'
 import IconButton from '../system/IconButton.vue'
 import BookmarkIcon from '../icons/BookmarkIcon.vue'
 import { useNotificationStore } from '@/stores/notification'
@@ -22,7 +23,8 @@ const props = defineProps([ 'font', 'metadata', 'chapterNumber' ])
 const scrollCookieName = encodeURIComponent(`${props.metadata.documentId}_scroll`)
 const chapterCookieName = encodeURIComponent(`${props.metadata.documentId}_chapter`)
 // Ścieżka "/", żeby zakładka była widoczna z każdego rozdziału (każdy to osobny URL).
-const cookieOptions = { path: '/' }
+// Ważna rok; bez maxAge przeglądarka kasuje ją po zamknięciu.
+const cookieOptions = { path: '/', maxAge: 60 * 60 * 24 * 365 }
 
 const t = useTranslation()
 const url = useUrl()
@@ -30,6 +32,7 @@ const cookies = useCookies([ scrollCookieName, chapterCookieName ])
 const notificationStore = useNotificationStore()
 
 const isBookmarked = ref()
+const bookmarkLabel = computed(() => isBookmarked.value ? 'Usuń zakładkę' : 'Zapamiętaj miejsce')
 const [ kindleModalOpen, toogleKindleModalVisibility ] = useToggle()
 
 const pageHeight = () => document.documentElement.scrollHeight
@@ -85,8 +88,8 @@ const share = () => {
 			<SecondaryButton :compact="true" :value="t('reader.comments.header')" @click="$emit('show-comments')" >
 				<CommentIcon />
 			</SecondaryButton>
-			<IconButton @click="bookmarkProgress" title="Zapamiętaj miejsce" aria-label="Zapamiętaj miejsce" :class="[ isBookmarked ? '!text-blue-900' : '!text-slate-600 dark:!text-slate-400' ]">
-				<BookmarkIcon />
+			<IconButton @click="bookmarkProgress" :title="bookmarkLabel" :aria-label="bookmarkLabel" :class="[ isBookmarked ? '!text-blue-600 dark:!text-blue-400' : '!text-slate-600 dark:!text-slate-400' ]">
+				<BookmarkIcon :filled="isBookmarked" />
 			</IconButton>
 		</div>
 		<div class="flex items-center gap-1 px-2 lg:px-4 border-l border-r border-slate-100 dark:border-slate-800 h-8 lg:mx-4">
@@ -101,13 +104,17 @@ const share = () => {
 			</IconButton>
 		</div>
 		<div class="flex items-center gap-2">
-			<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" class="flex items-center justify-between w-[10rem] lg:w-[11rem] px-3 lg:px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-[0.5rem] !text-sm text-semibold text-slate-400 transition-all">
-				<option value="Times New Roman" :style="{ fontFamily: 'Times New Roman' }">Times New Roman</option>
-				<option value="Georgia" :style="{ fontFamily: 'Georgia' }">Georgia</option>
-				<option value="Arial" :style="{ fontFamily: 'Arial' }">Arial</option>
-				<option value="Verdana" :style="{ fontFamily: 'Verdana' }">Verdana</option>
-				<option value="Segoe UI" :style="{ fontFamily: 'Segoe UI' }">Segoe UI</option>
-			</select>
+			<!-- Wygląd jak SecondaryButton; systemowa strzałka zastąpiona ikoną. Fokus z klawiatury widać po ciemniejszym tle. -->
+			<div class="relative">
+				<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" aria-label="Krój czcionki" class="peer appearance-none outline-none cursor-pointer w-[11.5rem] lg:w-[11rem] pl-4 pr-9 py-2 rounded-[0.5rem] !text-xs !font-bold uppercase tracking-wider transition-all bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 focus-visible:bg-slate-200 dark:focus-visible:bg-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+					<option class="normal-case font-normal" value="Times New Roman" :style="{ fontFamily: 'Times New Roman' }">Times New Roman</option>
+					<option class="normal-case font-normal" value="Georgia" :style="{ fontFamily: 'Georgia' }">Georgia</option>
+					<option class="normal-case font-normal" value="Arial" :style="{ fontFamily: 'Arial' }">Arial</option>
+					<option class="normal-case font-normal" value="Verdana" :style="{ fontFamily: 'Verdana' }">Verdana</option>
+					<option class="normal-case font-normal" value="Segoe UI" :style="{ fontFamily: 'Segoe UI' }">Segoe UI</option>
+				</select>
+				<ShortArrowRightIcon size="14" class="absolute right-3 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none text-slate-600 dark:text-slate-400 peer-hover:text-slate-900 dark:peer-hover:text-white" />
+			</div>
 			<div class="flex flex-row">
 				<SecondaryButton class="rounded-br-none rounded-tr-none" value="+" @click="$emit('increase-font-size')" />
 				<SecondaryButton class="rounded-bl-none rounded-tl-none border-l-0" value="-" @click="$emit('decrease-font-size')" :disabled="props.font.size.value <= 0.25" />

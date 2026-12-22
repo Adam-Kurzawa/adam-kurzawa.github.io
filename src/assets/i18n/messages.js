@@ -107,6 +107,72 @@ export const messages = {
             "read": "Przeczytaj opowiadanie",
             "listen": "Posłuchaj audiobooka"
         },
+        "doktryna-card": {
+            "about": {
+                "title": "Imperium, które przynosi światło Słońca",
+                "text": {
+                    "0": "Ludzkość nie rozproszyła się bezładnie wśród gwiazd - zbudowała cywilizację w pobliżu jednej. Federacja Solarna sprawuje niezachwianą władzę nad lokalną przestrzenią z siłą imperium i żarliwością wytrawioną w żarze Świętego Słońca. Najważniejsza z gwiazd jest dla niej rdzeniem filozofii, początkiem prawa, źródłem energii i bezwzględną bronią. Niepokonane konstelacje Armady Solarnej niosą blask i światło poprzez Drogę Mleczną, korzystając z unironów - wyrw w czasoprzestrzeni. Granic Federacji bronią zaprawione w wielu kampaniach Legiony i psionicy Zakonu Solarnego.",
+                    "1": "Cztery święte planety Układu Słonecznego: Wenus, Ziemia, Westa oraz Mars. Każda zamieszkana przez inną rasę, które postanowiły przypieczętować wieczny sojusz i razem przemierzać Wszechświat.",
+                    "2": "Zagrożenia czają się dookoła. W pobliskich układach gwiezdnych żyją cywilizacje chcące wyrwać Federacji kawałek jej chwały. Wiele lat świetlnych dalej rozciąga się olbrzymia Wspólnota Galaktyczna, echo dawnej potęgi. Wrogowie pochodzą także z innych rzeczywistości, splecionych z tą solarną przez unirony. Federacja dopiero zaczyna odkrywać horrory Wieloświata.",
+                    "3": "Dominacja Słońca zaczyna się chwiać, gdy powraca dawne zagrożenie, starsze niż czas i przestrzeń. Zagrożenie, które przed mileniami wisiało nad Galaktyką i kosztowało poprzedniego hegemona wszystko..."
+                }
+            },
+            "codex": {
+                "title": "Kluczowe hasła uniwersum",
+                "all": "Cały Codex Doktryny Solarnej",
+                "factions": {
+                    "title": "Frakcje",
+                    "federacja": "Federacja Solarna",
+                    "wspolnota": "Wspólnota Galaktyczna",
+                    "kult-psi": "Kult Psi",
+                    "poziom-szosty": "Poziom Szósty"
+                },
+                "entries": {
+                    "placeholder": {
+                        "kind": "[Kategoria]",
+                        "title": "[Hasło]",
+                        "text": "[Jedno zdanie opisu hasła.]"
+                    },
+                    "kult": {
+                        "kind": "Wiara",
+                        "title": "Kult Słońca",
+                        "text": "Cześć, jaką Federacja otacza gwiazdę macierzystą ludzkości."
+                    },
+                    "doktryna": {
+                        "kind": "Idea",
+                        "title": "Doktryna Solarna",
+                        "text": "[Jedno zdanie: czym jest doktryna i kogo obowiązuje.]"
+                    },
+                    "berey": {
+                        "kind": "Postać",
+                        "title": "Solian Berey",
+                        "text": "Bohater trylogii. [Jedno zdanie o postaci.]"
+                    }
+                }
+            },
+            "trilogy": {
+                "label": "Trylogia Soliana Bereya",
+                "volume": "Tom",
+                "available": "Dostępne",
+                "announced": "Zapowiedź",
+                "pages": "str.",
+                "audiobook": "Audiobook",
+                "premiere": "Premiera",
+                "in-progress": "W przygotowaniu",
+                "volumes": {
+                    "2": {
+                        "title": "Rebelia",
+                        "text": "Solian zostaje wplątany w bunt, którego konsekwencje wstrząsają posadami Federacji.",
+                        "premiere": "Q1 2027"
+                    },
+                    "3": {
+                        "title": "Pierwszy Prorok",
+                        "text": "Ostateczne starcie między potężną Federacją Solarną a siewcami nowego porządku.",
+                        "premiere": "Q2 2027"
+                    }
+                }
+            }
+        },
         "work-in-progress": "Strona w budowie",
         "navbar": {
             "powstanie_na_brillar": "Powstanie na Brillar",
@@ -120,10 +186,7 @@ export const messages = {
             "about": "O mnie"
         },
         "welcome": {
-            "text": "Witaj na Alternacie, mojej skromnej stronie. Nazywam się Adam Kurzawa i zapraszam Cię do spędzenia kilku chwil pośród tekstów mojego autorstwa. Odnajdziesz tutaj opowiadania sci-fi eksplorujące nie tylko przyszłość ale i alternatywne wizje rzeczywistości. Czekają na Ciebie różnotematyczne artykuły na blogu, a w przyszłości pojawią się prologi i zajawki z książek, nad którymi pracuję. Zapraszam do czytania i komentowania, gdyż Wasze opinie wiele dla mnie znaczą. Piszę z pasji traktując to jako odskocznię od naszej szarej rzeczywistości. Tworzenie działa jak swoista myślodsiewnia na wszystkie pomysły kotłujące się w mojej głowie. Jeśli moja twórczość umiliła Twój dzień, zawsze możesz",
-            "text2": "lub",
-            "buycoffee": "postawić mi kawę",
-            "patronite": "zostać moim patronem"
+            "text": "Witaj na Alternacie, mojej skromnej stronie. Nazywam się Adam Kurzawa i zapraszam Cię do spędzenia kilku chwil pośród tekstów mojego autorstwa. Odnajdziesz tutaj opowiadania sci-fi eksplorujące nie tylko przyszłość ale i alternatywne wizje rzeczywistości. Czekają na Ciebie różnotematyczne artykuły na blogu, a w przyszłości pojawią się prologi i zajawki z książek, nad którymi pracuję. Zapraszam do czytania i komentowania, gdyż Wasze opinie wiele dla mnie znaczą. Piszę z pasji traktując to jako odskocznię od naszej szarej rzeczywistości. Tworzenie działa jak swoista myślodsiewnia na wszystkie pomysły kotłujące się w mojej głowie. Jeśli moja twórczość umiliła Twój dzień, wpadnij tutaj czasami."
         },
         "reader": {
             "epub-chapter": "Scena",

@@ -25,6 +25,8 @@ const stories = defineCollection({
 		youTubeVideoId: z.string().optional(),
 		// true: „Słuchaj” na liście otwiera YouTube zamiast odtwarzacza na stronie
 		audioOnYouTube: z.boolean().default(false),
+		// Plik z public/img (np. "separator.svg") rysowany w miejscu linii --- w treści; bez niego jest „* * *”
+		separator: z.string().optional(),
 		tags: z.array(z.string()).default([])
 	})
 })

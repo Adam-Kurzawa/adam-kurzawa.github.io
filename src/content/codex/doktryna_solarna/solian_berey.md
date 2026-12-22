@@ -1,20 +1,9 @@
 ---
 title: "Solian Berey"
-description: "Osoba"
+description: "Postać"
 author: "Adam Kurzawa"
-publicationDate: "01.05.2025"
-#series
-#chapterTitles
-#youTubeVideoId
+publicationDate: "21.12.2026"
 tags: []
 ---
 
-To jest część 1
-
-***
-
-To jest część 1
-
-***
-
-To jest część 1
+**Solian Berey** - przedstawiciel Legionów Solarnych w stopniu kurada (Curad) dowodzący nowoformowanym X Legionem "Wola Słońca/Toil en Sol", czernista korzystający z farmakoterapi

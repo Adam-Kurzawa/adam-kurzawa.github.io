@@ -2,19 +2,8 @@
 title: "Weneton"
 description: "Miasto"
 author: "Adam Kurzawa"
-publicationDate: "01.05.2025"
-#series
-#chapterTitles
-#youTubeVideoId
+publicationDate: "21.12.2026"
 tags: []
 ---
 
-To jest część 1
-
-***
-
-To jest część 1
-
-***
-
-To jest część 1
+**Najjaśniejsze, Samorządne, Wolne Miasto Federalne Weneton** (weneton.: **Veaneton**) - największe i najbogatsze miasto Federacji Solarnej. Zamieszkałe przez 15,5 mln istot. Całe wypełnione kanałami nad którymi ciągną się piękne pasaże i wiszące ogrody (ogrody wielkich namorzynów z chodnikami między ich korzeniami).

@@ -6,7 +6,6 @@ import Description from '../system/Description.vue'
 import LargeButton from '../system/LargeButton.vue'
 import PenIcon from '../icons/PenIcon.vue'
 import SendIcon from '../icons/SendIcon.vue'
-import HeartIcon from '../icons/HeartIcon.vue'
 
 const t = useTranslation()
 
@@ -17,24 +16,6 @@ const storiesLinks = [
 		profile: "@TheEagle",
 		link: "https://www.fantastyka.pl/profil/294455",
 		icon: useStaticAsset('nf.png')
-	},
-	{
-		name: "Medium",
-		profile: "@TheEagle",
-		link: "medium.pl/theEagle",
-		icon: useStaticAsset('medium.svg')
-	},
-	{
-		name: "Substack",
-		profile: "TheEagle",
-		link: "ss.pl/theEagle",
-		icon: useStaticAsset('substack.png')
-	},
-	{
-		name: "Wattpad",
-		profile: "TheEagle",
-		link: "ss.pl/theEagle",
-		icon: useStaticAsset('wattpad.png')
 	}
 ]
 
@@ -44,21 +25,6 @@ const contactLinks = [
 		profile: "the.alternata@gmail.com",
 		link: "mailto:the.alternata@gmail.com",
 		icon: useStaticAsset('gmail.png')
-	}
-]
-
-const supportLinks = [
-	{
-		name: "BuyCoffee",
-		profile: "TheEagle",
-		link: "bc.pl/theEagle",
-		icon: useStaticAsset('buycoffee.png')
-	},
-	{
-		name: "Patronite",
-		profile: "TheEagle",
-		link: "p.pl/theEagle",
-		icon: useStaticAsset('patronite.png')
 	}
 ]
 </script>
@@ -101,17 +67,6 @@ const supportLinks = [
 					</h4>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<LargeButton v-for="value in contactLinks" :key="value.profile" :title="value.name" :description="value.profile" :href="value.link">
-							<img :src="value.icon" class="w-12 group-hover:scale-110 transition-transform" />
-						</LargeButton>
-					</div>
-				</div>
-				<div class="mt-6">
-					<h4 class="text-xs font-bold uppercase tracking-[0.4em] text-blue-600 mb-6 flex items-center gap-3">
-						<HeartIcon />
-						Wesprzyj moją pracę
-					</h4>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						<LargeButton v-for="value in supportLinks" :key="value.profile" :title="value.name" :description="value.profile" :href="value.link" target="_blank" rel="noopener">
 							<img :src="value.icon" class="w-12 group-hover:scale-110 transition-transform" />
 						</LargeButton>
 					</div>
