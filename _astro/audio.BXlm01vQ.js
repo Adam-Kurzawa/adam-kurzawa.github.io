@@ -1,0 +1,1 @@
+import{n as e}from"./vue-app.BiEhFhW3.js";var t=e(`audio`,{state:()=>({ytVideoId:null,_series:null,_cover:null}),getters:{youTubeVideoId:e=>e.ytVideoId,series:e=>e._series,cover:e=>e._cover},actions:{setAudioBook(e,t,n){this.ytVideoId=e,this._series=t,this._cover=n}}});export{t};

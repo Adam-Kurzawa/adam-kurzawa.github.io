@@ -1,0 +1,1 @@
+var e=`text-3xl font-serif text-slate-900 dark:text-white mb-2`,t=`text-2xl font-serif text-slate-900 dark:text-white`;export{t as n,e as t};
