@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps([ 'placeholder', 'type', 'required' ])
 const model = defineModel()
@@ -10,6 +10,11 @@ const touched = ref(false)
 const onBlur = () => {
     touched.value = required.value
 }
+
+// Formularz czyści pole po wysłaniu wartością null; tekst skasowany ręcznie to pusty napis i nadal jest błędem.
+watch(model, value => {
+    if (value === null || value === undefined) touched.value = false
+})
 </script>
 
 <template>
