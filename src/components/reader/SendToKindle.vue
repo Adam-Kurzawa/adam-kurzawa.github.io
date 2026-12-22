@@ -134,9 +134,9 @@ const handleSendingToKindle = () => {
 				</div>
 				<div class="flex flex-wrap items-center justify-between gap-2 pl-4 pr-2 py-2 rounded-[0.5rem] border border-slate-200 dark:border-slate-800">
 					<span class="select-all break-all text-slate-900 dark:text-white">{{ SENDER }}</span>
-					<SecondaryButton :value="copied ? t('send-to-kindle.sender.copied') : t('send-to-kindle.sender.copy')" @click="copySender" aria-live="polite" class="dark:!bg-slate-800 dark:hover:!bg-slate-700" />
+					<SecondaryButton :value="copied ? t('send-to-kindle.sender.copied') : t('send-to-kindle.sender.copy')" @click="copySender" aria-live="polite" />
 				</div>
-				<SecondaryButton :value="t('send-to-kindle.sender.open')" :href="AMAZON_SETTINGS" target="_blank" rel="noopener noreferrer" class="group/link dark:!bg-slate-800 dark:hover:!bg-slate-700">
+				<SecondaryButton :value="t('send-to-kindle.sender.open')" :href="AMAZON_SETTINGS" target="_blank" rel="noopener noreferrer" class="group/link">
 					<LinkIcon class="!text-current" />
 				</SecondaryButton>
 				<Description :value="t('send-to-kindle.sender.steps')" class="!text-base" />
