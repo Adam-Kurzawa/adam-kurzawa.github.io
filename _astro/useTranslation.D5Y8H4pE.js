@@ -1,1 +1,0 @@
-import{r as e}from"./vue-app.BiEhFhW3.js";function t(){let{t}=e();return t}export{t};
