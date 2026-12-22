@@ -52,7 +52,7 @@ const selectSorting = (value) => {
 		<StoriesFilters :series="series" :selected-series="selectedSeries" class="flex-1 min-w-0" @select="selectSeries" />
 		<StoriesSorter class="self-start md:self-auto" :selected="sorting" @select="selectSorting" />
 	</div>
-	<div class="space-y-10">
+	<div class="divide-y divide-slate-200 dark:divide-slate-800 [&>*]:py-10 md:[&>*]:py-14 [&>*:first-child]:!pt-8">
 		<LazyStoryThumbnail v-for="story in visibleStories" :key="story.documentId" :metadata="story" />
 	</div>
 </template>

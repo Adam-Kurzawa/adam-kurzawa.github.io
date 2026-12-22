@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import BarcodeIcon from '../icons/BarcodeIcon.vue';
 import CalendarIcon from '../icons/CalendarIcon.vue';
 import DocumentIcon from '../icons/DocumentIcon.vue';
@@ -8,76 +9,112 @@ import HeadphonesIcon from '../icons/HeadphonesIcon.vue';
 import OpenBookIcon from '../icons/OpenBookIcon.vue';
 import SeriesIcon from '../icons/SeriesIcon.vue';
 import ShareIcon from '../icons/ShareIcon.vue';
-import DataRow from '../system/DataRow.vue';
-import Description from '../system/Description.vue';
 import IconButton from '../system/IconButton.vue';
 import PrimaryButton from '../system/PrimaryButton.vue';
-import Stats from '../system/Stats.vue';
-import Tag from '../system/Tag.vue';
-import { youTubeUrl } from '@/lib/urls.js';
+import SecondaryButton from '../system/SecondaryButton.vue';
+import { storiesUrl, youTubeUrl } from '@/lib/urls.js';
 
 const props = defineProps([ 'title', 'href', 'img', 'series', 'tags', 'publicationDate', 'isbn', 'chaptersCount', 'charactersCount', 'description', 'audio', 'audioOnYouTube', 'epubHref' ])
+defineEmits([ 'listen-to', 'share' ])
+
+const facts = computed(() => [
+    { label: 'Data wydania', icon: CalendarIcon, value: props.publicationDate },
+    { label: 'ISBN', icon: BarcodeIcon, value: props.isbn },
+    { label: 'Rozdziały', icon: HashIcon, value: props.chaptersCount },
+    { label: 'Znaki', icon: DocumentIcon, value: props.charactersCount }
+].filter(fact => fact.value))
 </script>
 
 <template>
-    <div class="relative bg-white dark:bg-slate-900 rounded-[1rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:row-span-1 md:flex-row group">
-        <div class="absolute inset-0 hidden md:block">
-            <img class="w-full object-cover opacity-50 blur-xl" :src="props.img">
-            <div class="absolute inset-0 bg-gradient-to-l from-white via-white via-25% to-transparent dark:from-slate-900 dark:via-slate-900"></div>
-        </div>
-        <div class="w-full md:w-72 h-96 md:h-auto overflow-hidden relative flex-shrink-0 z-10">
-            <img :alt="props.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :src="props.img">
-        </div>
-        <div class="flex-1 p-6 md:p-10 flex flex-col z-10">
-            <div class="flex flex-col xl:flex-row justify-between items-start gap-6">
-                <div class="flex-1">
-                    <button v-if="props.series" class="flex items-center gap-2 !text-xs !font-semibold !text-blue-600 dark:text-blue-400 !uppercase tracking-[0.2em] !mb-3 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">
-                        <SeriesIcon />
-                        <span class="mt-[2px]">Cykl {{ props.series }}</span>
-                    </button>
-                    <h2 class="text-3xl md:text-4xl font-serif text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors mb-4 leading-tight tracking-tight">{{ props.title }}</h2>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 mb-6 xl:mb-0">
-                    <PrimaryButton class="!shadow-none" value="Czytaj" :href="props.href">
-                        <OpenBookIcon />
-                    </PrimaryButton>
-                    <!-- audioOnYouTube: przycisk otwiera YouTube w nowej karcie; bez tego odpala odtwarzacz na stronie.
-                         Od xl przyciski są dosunięte do prawej, więc „Słuchaj” idzie na początek: „Czytaj” zostaje w jednej kolumnie na całej liście. -->
-                    <PrimaryButton v-if="props.audio && props.audioOnYouTube" class="xl:order-first !shadow-none" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
-                        <HeadphonesIcon />
-                    </PrimaryButton>
-                    <PrimaryButton v-else-if="props.audio" class="xl:order-first !shadow-none" value="Słuchaj" @click="$emit('listen-to')">
-                        <HeadphonesIcon />
-                    </PrimaryButton>
-                    <div class="flex gap-2">
-                        <IconButton :href="props.epubHref" title="Pobierz ePub" aria-label="Pobierz ePub">
-                            <DownloadIcon />
-                        </IconButton>
-                        <IconButton @click="$emit('share')" title="Udostępnij" aria-label="Udostępnij">
-                            <ShareIcon />
-                        </IconButton>
-                    </div>
-                </div>
+    <article class="story group">
+        <!-- Cała okładka (2:3), bez przycinania: część z nich ma tytuł przy samej krawędzi.
+             Pod nią rozmyta kopia, która daje poświatę w kolorach okładki. -->
+        <a :href="props.href" class="story-cover relative block self-start" tabindex="-1" aria-hidden="true">
+            <img class="absolute inset-0 w-full h-full translate-y-3 scale-95 blur-xl saturate-150 opacity-50 group-hover:opacity-80 transition-opacity duration-500" :src="props.img" alt="">
+            <div class="relative aspect-[2/3] overflow-hidden rounded-[0.375rem] ring-1 ring-black/10 dark:ring-white/10">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :src="props.img" alt="">
             </div>
-            <div class="flex flex-wrap gap-3 mb-8">
-                <Tag v-for="tag in props.tags" :value="tag" />
-            </div>
-            <Description :value="props.description" />
-            <!-- ISBN jest długi: poniżej xl układ 2 × 2 (na telefonie z mniejszymi odstępami), żeby numer mieścił się w jednej linii. -->
-            <DataRow :class="{ '!grid-cols-[auto_auto] xl:!grid-cols-4 max-md:!p-4 max-md:!gap-x-3': props.isbn }">
-                <Stats label="Rok wydania" :value="props.publicationDate">
-                    <CalendarIcon class="text-blue-500" />
-                </Stats>
-                <Stats v-if="props.isbn" class="min-[360px]:whitespace-nowrap" label="ISBN" :value="props.isbn">
-                    <BarcodeIcon class="text-blue-500" />
-                </Stats>
-                <Stats label="Rozdziały" :value="props.chaptersCount">
-                    <HashIcon class="text-blue-500" />
-                </Stats>
-                <Stats label="Znaki" :value="props.charactersCount">
-                    <DocumentIcon class="text-blue-500" />
-                </Stats>
-            </DataRow>
+        </a>
+
+        <header class="story-head self-end md:self-auto">
+            <a v-if="props.series" :href="storiesUrl(props.series)" class="inline-flex items-center gap-1.5 mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <SeriesIcon class="shrink-0" size="14" />
+                Cykl {{ props.series }}
+            </a>
+            <h2 class="text-3xl md:text-5xl font-serif text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors leading-tight tracking-tight text-balance">
+                <a :href="props.href">{{ props.title }}</a>
+            </h2>
+        </header>
+
+        <div class="story-body">
+            <p class="text-lg md:text-[1.0625rem] leading-relaxed text-slate-600 dark:text-slate-300 max-w-[62ch] text-pretty">{{ props.description }}</p>
+            <ul v-if="props.tags?.length" class="mt-4 flex flex-wrap gap-1.5" aria-label="Tagi">
+                <li v-for="tag in props.tags" :key="tag" class="px-2.5 py-0.5 rounded-full text-sm text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">{{ tag }}</li>
+            </ul>
         </div>
-    </div>
+
+        <dl class="story-facts flex flex-wrap lg:flex-col gap-x-8 gap-y-4 lg:border-l border-slate-200 dark:border-slate-800 lg:pl-8">
+            <div v-for="fact in facts" :key="fact.label">
+                <dt class="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+                    <component :is="fact.icon" class="shrink-0" size="14" />
+                    {{ fact.label }}
+                </dt>
+                <dd class="mt-0.5 text-base font-medium text-slate-900 dark:text-slate-100 tabular-nums whitespace-nowrap">{{ fact.value }}</dd>
+            </div>
+        </dl>
+
+        <div class="story-actions flex flex-wrap items-center gap-1.5 md:gap-2">
+            <PrimaryButton class="!shadow-none max-md:!py-3 max-md:!px-4" value="Czytaj" :href="props.href">
+                <OpenBookIcon />
+            </PrimaryButton>
+            <!-- audioOnYouTube: przycisk otwiera YouTube w nowej karcie; bez tego odpala odtwarzacz na stronie. -->
+            <SecondaryButton v-if="props.audio && props.audioOnYouTube" class="max-md:!py-3 max-md:!px-3" value="Słuchaj" :href="youTubeUrl(props.audio)" target="_blank" rel="noopener">
+                <HeadphonesIcon />
+            </SecondaryButton>
+            <SecondaryButton v-else-if="props.audio" class="max-md:!py-3 max-md:!px-3" value="Słuchaj" @click="$emit('listen-to')">
+                <HeadphonesIcon />
+            </SecondaryButton>
+            <div class="flex">
+                <IconButton :href="props.epubHref" title="Pobierz ePub" aria-label="Pobierz ePub">
+                    <DownloadIcon />
+                </IconButton>
+                <IconButton @click="$emit('share')" title="Udostępnij" aria-label="Udostępnij">
+                    <ShareIcon />
+                </IconButton>
+            </div>
+        </div>
+    </article>
 </template>
+
+<style scoped>
+/* Telefon: mała okładka obok tytułu, reszta pod spodem na całą szerokość. */
+.story {
+    display: grid;
+    grid-template: "cover head" auto "body body" auto "facts facts" auto "actions actions" auto / 7rem minmax(0, 1fr);
+    gap: 1.5rem 1.25rem;
+}
+
+.story-cover { grid-area: cover; }
+.story-head { grid-area: head; }
+.story-body { grid-area: body; }
+.story-facts { grid-area: facts; }
+.story-actions { grid-area: actions; }
+
+/* Tablet: okładka przez całą wysokość, dane pod opisem. */
+@media (min-width: 768px) {
+    .story {
+        grid-template: "cover head" auto "cover body" auto "cover facts" auto "cover actions" 1fr / 13rem minmax(0, 1fr);
+        gap: 1.25rem 2.5rem;
+    }
+
+    .story-actions { align-self: start; }
+}
+
+/* Komputer: dane w osobnej kolumnie po prawej. */
+@media (min-width: 1024px) {
+    .story {
+        grid-template: "cover head facts" auto "cover body facts" auto "cover actions facts" 1fr / 14rem minmax(0, 1fr) 12rem;
+        column-gap: 3rem;
+    }
+}
+</style>
