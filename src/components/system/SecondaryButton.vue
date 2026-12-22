@@ -11,7 +11,7 @@ const props = defineProps([ 'value', 'href', 'active', 'compact' ])
         class="flex items-center cursor-pointer justify-center gap-2 px-4 py-2 rounded-[0.5rem] !text-xs !font-bold !uppercase tracking-wider transition-all border disabled:opacity-40 disabled:pointer-events-none"
         :class="props.active
             ? 'bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-200 !text-white dark:!text-slate-950 border-slate-900 dark:border-white'
-            : 'bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 dark:hover:bg-blue-900 !text-slate-600 hover:!text-slate-900 dark:!text-slate-400 dark:hover:!text-white border-transparent'">
+            : 'bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 !text-slate-900 dark:!text-white border-transparent'">
         <slot></slot>
         <span v-if="props.value" :class="props.compact ? 'hidden sm:inline' : ''">{{ props.value }}</span>
     </component>

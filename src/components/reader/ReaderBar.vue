@@ -104,17 +104,17 @@ const share = () => {
 		<div class="flex items-center gap-2">
 			<!-- Wygląd jak SecondaryButton; systemowa strzałka zastąpiona ikoną. Fokus z klawiatury widać po niebieskiej ramce. -->
 			<div class="relative">
-				<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" aria-label="Krój czcionki" class="peer appearance-none outline-none cursor-pointer w-[11.5rem] lg:w-[11rem] pl-4 pr-9 py-2 rounded-[0.5rem] !text-xs !font-bold uppercase tracking-wider transition-all border border-transparent bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 dark:hover:bg-blue-900 focus-visible:border-blue-600 dark:focus-visible:border-blue-400 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+				<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" aria-label="Krój czcionki" class="peer appearance-none outline-none cursor-pointer w-[11.5rem] lg:w-[11rem] pl-4 pr-9 py-2 rounded-[0.5rem] !text-xs !font-bold uppercase tracking-wider transition-all border border-transparent bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 focus-visible:border-blue-600 dark:focus-visible:border-blue-400 text-slate-900 dark:text-white">
 					<option class="normal-case font-normal" value="Times New Roman" :style="{ fontFamily: 'Times New Roman' }">Times New Roman</option>
 					<option class="normal-case font-normal" value="Georgia" :style="{ fontFamily: 'Georgia' }">Georgia</option>
 					<option class="normal-case font-normal" value="Arial" :style="{ fontFamily: 'Arial' }">Arial</option>
 					<option class="normal-case font-normal" value="Verdana" :style="{ fontFamily: 'Verdana' }">Verdana</option>
 					<option class="normal-case font-normal" value="Segoe UI" :style="{ fontFamily: 'Segoe UI' }">Segoe UI</option>
 				</select>
-				<ShortArrowRightIcon size="14" class="absolute right-3 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none text-slate-600 dark:text-slate-400 peer-hover:text-slate-900 dark:peer-hover:text-white" />
+				<ShortArrowRightIcon size="14" class="absolute right-3 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none text-slate-900 dark:text-white" />
 			</div>
 			<div class="flex flex-row">
-				<SecondaryButton class="rounded-br-none rounded-tr-none !border-r-blue-200 dark:!border-r-blue-800" value="+" @click="$emit('increase-font-size')" />
+				<SecondaryButton class="rounded-br-none rounded-tr-none !border-r-blue-300 dark:!border-r-blue-700" value="+" @click="$emit('increase-font-size')" />
 				<SecondaryButton class="rounded-bl-none rounded-tl-none border-l-0" value="-" @click="$emit('decrease-font-size')" :disabled="props.font.size.value <= 0.25" />
 			</div>
 		</div>
