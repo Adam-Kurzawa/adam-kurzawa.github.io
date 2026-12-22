@@ -14,6 +14,9 @@ configure({
     initMode: 'manual'
 })
 
+// Na stronie polityki prywatności okno się nie otwiera: prowadzi do niej link z tego okna.
+const props = defineProps({ ask: { type: Boolean, default: true } })
+
 const cookies = useCookies()
 const t = useTranslation()
 const cookieOptions = { path: '/', maxAge: 60 * 60 * 24 * 365 }
@@ -25,7 +28,7 @@ onMounted(() => {
 
     if (consent === 'accepted_all')
         addGtag()
-    else if (consent === undefined || consent === null)
+    else if (props.ask && (consent === undefined || consent === null))
         open.value = true
 })
 
@@ -52,11 +55,15 @@ const rejectOptional = () => {
         @accept="acceptAll"
     >
         <div class="center">
-    		<img :src="useStaticAsset('mr_cookie.png')" />
+    		<img :src="useStaticAsset('mr_cookie.png')" alt="" />
         </div>
-        <Description :value="t('cookies.p1')" />
-        <Description :value="t('cookies.p2')" />
-        <Description :value="t('cookies.p3')" />
+        <div class="flex flex-col gap-4">
+            <Description :value="t('cookies.p1')" />
+            <Description :value="t('cookies.p2')" />
+            <p class="!m-0 text-base md:text-lg font-light leading-relaxed">
+                <a href="/polityka-prywatnosci/" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 [text-decoration-line:underline] underline-offset-4 transition-colors">{{ t('cookies.policy') }}</a>
+            </p>
+        </div>
     </Modal>
 </template>
 

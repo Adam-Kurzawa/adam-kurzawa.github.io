@@ -35,7 +35,8 @@ const cookies = [
 				<Header2 value="Komentarze" />
 				<p>Gdy dodajesz komentarz, zapisuję pseudonim, treść, datę i opowiadanie, którego dotyczy. Pseudonim i treść są widoczne publicznie, więc nie podawaj w nich danych, których nie chcesz ujawniać.</p>
 				<p>Komentarze są automatycznie sprawdzane pod kątem wulgaryzmów, linków i spamu. Zatrzymany komentarz nie jest publikowany, tylko trafia do mnie e-mailem i czeka na moją decyzję.</p>
-				<p>Podstawą jest mój prawnie uzasadniony interes: prowadzenie dyskusji o opowiadaniach i ochrona jej przed nadużyciami (art. 6 ust. 1 lit. f RODO). Komentarze przechowuję, dopóki ich nie usunę. Możesz poprosić o usunięcie swojego.</p>
+				<p>Tylko przy zatrzymanym komentarzu zapisuję też adres IP, z którego go wysłano. Nie jest publikowany i widzę go tylko ja. Kasuję go, gdy opublikuję albo usunę komentarz, a najpóźniej po 90 dniach. Służy wyłącznie do ochrony przed nadużyciami. Jeśli komentarz wskazuje na przestępstwo, na przykład zawiera groźby, mogę przekazać go razem z adresem IP policji lub innym uprawnionym organom.</p>
+				<p>Podstawą jest mój prawnie uzasadniony interes: prowadzenie dyskusji o opowiadaniach i ochrona jej przed nadużyciami (art. 6 ust. 1 lit. f RODO). Komentarze, bez adresów IP, przechowuję, dopóki ich nie usunę. Możesz poprosić o usunięcie swojego.</p>
 			</section>
 
 			<section>
@@ -69,8 +70,8 @@ const cookies = [
 				<p>Strona korzysta z usług zewnętrznych. Jak przy każdym połączeniu z internetem, ich dostawcy widzą Twój adres IP i podstawowe dane przeglądarki.</p>
 				<ul>
 					<li><strong>GitHub Pages</strong>: hosting strony.</li>
-					<li><strong>Render</strong>: serwer, który obsługuje komentarze, pliki EPUB i wysyłkę na Kindle.</li>
-					<li><strong>Google</strong>: baza komentarzy (Firebase), czcionki (Google Fonts), wysyłka e-maili (Gmail) i, za Twoją zgodą, statystyki (Google Analytics).</li>
+					<li><strong>Render</strong>, za pośrednictwem sieci Cloudflare: serwer, który obsługuje komentarze, pliki EPUB i wysyłkę na Kindle.</li>
+					<li><strong>Google</strong>: baza komentarzy, także zatrzymanych (Firebase), czcionki (Google Fonts), wysyłka e-maili (Gmail) i, za Twoją zgodą, statystyki (Google Analytics).</li>
 					<li><strong>Amazon</strong>: odbiera pliki wysłane na Twój adres Kindle.</li>
 					<li><strong>Unsplash</strong>: część zdjęć na stronie.</li>
 				</ul>

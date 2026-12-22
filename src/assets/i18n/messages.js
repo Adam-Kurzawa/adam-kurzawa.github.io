@@ -232,9 +232,9 @@ export const messages = {
         "cookies": {
             "accept": "Zaakceptuj wszystkie",
             "reject": "Odrzuć opcjonalne",
-            "p1": "Używamy plików cookie niezbędnych do prawidłowego działania serwisu (np. obsługa sesji, bezpieczeństwo, podstawowe funkcje strony).",
-            "p2": "Za Twoją zgodą możemy również używać plików cookie analitycznych (Google Analytics), które pomagają nam analizować ruch na stronie i ulepszać jej działanie. Dane te są zbierane w sposób zagregowany i nie służą do bezpośredniej identyfikacji użytkownika.",
-            "p3": "Możesz zaakceptować wszystkie pliki cookie lub odrzucić pliki cookie opcjonalne. Niezbędne pliki cookie są zawsze włączone, ponieważ są konieczne do działania serwisu."
+            "p1": "Strona zapisuje w Twojej przeglądarce ustawienia, z których korzystasz: wygląd tekstu, miejsce czytania, sortowanie list i nazwę skrzynki Kindle. Służą tylko Twojej wygodzie, więc działają bez zgody.",
+            "p2": "Za Twoją zgodą użyję też Google Analytics, żeby sprawdzać między innymi liczbę wizyt i kraje, z których pochodzą. Google zapisze wtedy cookies z losowym identyfikatorem Twojej przeglądarki. Bez zgody statystyki się nie uruchomią.",
+            "policy": "Szczegóły w polityce prywatności"
         }
     }
 }

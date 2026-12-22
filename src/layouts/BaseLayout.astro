@@ -64,7 +64,7 @@ const hideContent = import.meta.env.PUBLIC_HIDE_CONTENT === 'true' && !alwaysVis
 			<Navbar />
 		</header>
 		<div class="primary-background-color-light">
-			<CookieConsent client:only="vue" />
+			<CookieConsent ask={!alwaysVisible} client:only="vue" />
 			<Notifications client:only="vue" />
 			<Gallery client:only="vue" />
 			{showAudioPlayer && <AudioPlayer client:only="vue" />}
