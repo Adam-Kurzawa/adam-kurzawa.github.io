@@ -1,5 +1,6 @@
 <script setup>
 import SecondaryButton from '../system/SecondaryButton.vue';
+import { BUTTON_SEGMENT } from '../system/buttons.js';
 
 // Przełącznik grupowania haseł, w stylu StoriesSorter.
 const props = defineProps([ 'selected' ])
@@ -13,6 +14,6 @@ const options = [
 
 <template>
     <div class="flex flex-row flex-nowrap items-center gap-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[0.5rem] p-1">
-        <SecondaryButton v-for="option in options" :key="option.value" @click="emit('select', option.value)" :value="option.label" :active="props.selected === option.value" :class="{ '!bg-transparent hover:!bg-blue-100 dark:hover:!bg-blue-900': props.selected !== option.value }"></SecondaryButton>
+        <SecondaryButton v-for="option in options" :key="option.value" @click="emit('select', option.value)" :value="option.label" :active="props.selected === option.value" :class="{ [BUTTON_SEGMENT]: props.selected !== option.value }"></SecondaryButton>
     </div>
 </template>

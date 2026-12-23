@@ -80,31 +80,31 @@ const share = () => {
 
 <template>
 	<SendToKindle v-if="kindleModalOpen" :metadata="props.metadata" :visible="kindleModalOpen" @hide="toogleKindleModalVisibility" />
-	<div class="flex flex-wrap fixed justify-center items-center bg-white dark:bg-slate-900 py-3 lg:py-8 top-20 lg:top-[6rem] w-full gap-x-2 gap-y-3 lg:gap-8 left-0 z-40 shadow-lg">
+	<div class="flex flex-wrap fixed justify-center items-center bg-white dark:bg-slate-900 py-3 lg:py-8 top-20 lg:top-[6rem] w-full gap-x-5 md:gap-x-10 lg:gap-x-16 gap-y-3 left-0 z-40 shadow-lg">
 		<div class="flex items-center gap-2">
 			<ReaderChapters :metadata="props.metadata" :chapter-number="props.chapterNumber" />
 			<SecondaryButton :compact="true" :value="t('reader.comments.header')" @click="$emit('show-comments')" >
 				<CommentIcon />
 			</SecondaryButton>
-			<IconButton @click="bookmarkProgress" :title="bookmarkLabel" :aria-label="bookmarkLabel" :class="[ isBookmarked ? '!text-blue-600 dark:!text-blue-400' : '!text-slate-600 dark:!text-slate-400' ]">
+			<IconButton @click="bookmarkProgress" :title="bookmarkLabel" :aria-label="bookmarkLabel" :active="isBookmarked">
 				<BookmarkIcon :filled="isBookmarked" />
 			</IconButton>
 		</div>
-		<div class="flex items-center gap-1 px-2 lg:px-4 border-l border-r border-slate-100 dark:border-slate-800 h-8 lg:mx-4">
+		<div class="flex items-center gap-1">
 			<SecondaryButton :compact="true" :value="t('send-to-kindle.button')" @click="toogleKindleModalVisibility()">
 				<SendIcon />
 			</SecondaryButton>
-			<IconButton :href="epubHref" title="Pobierz ePub" aria-label="Pobierz ePub" class="!text-slate-600 dark:!text-slate-400">
+			<IconButton :href="epubHref" title="Pobierz ePub" aria-label="Pobierz ePub">
 				<DownloadIcon />
 			</IconButton>
-			<IconButton @click="share" title="Udostępnij" aria-label="Udostępnij" class="!text-slate-600 dark:!text-slate-400">
+			<IconButton @click="share" title="Udostępnij" aria-label="Udostępnij">
 				<ShareIcon />
 			</IconButton>
 		</div>
 		<div class="flex items-center gap-2">
 			<!-- Wygląd jak SecondaryButton; systemowa strzałka zastąpiona ikoną. Fokus z klawiatury widać po niebieskiej ramce. -->
 			<div class="relative">
-				<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" aria-label="Krój czcionki" class="peer appearance-none outline-none cursor-pointer w-[11.5rem] lg:w-[11rem] pl-4 pr-9 py-2 rounded-[0.5rem] !text-xs !font-bold uppercase tracking-wider transition-all border border-transparent bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 focus-visible:border-blue-600 dark:focus-visible:border-blue-400 text-slate-900 dark:text-white">
+				<select :value="props.font.family.value" @change="(event) => $emit('set-font-family', event.target.value)" aria-label="Krój czcionki" class="peer appearance-none outline-none cursor-pointer w-[11.5rem] lg:w-[11rem] pl-4 pr-9 py-2 rounded-[0.5rem] !text-xs !font-bold uppercase tracking-wider transition-all border border-transparent bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 active:bg-blue-300 dark:active:bg-blue-700 focus-visible:border-blue-600 dark:focus-visible:border-blue-400 text-slate-900 dark:text-white">
 					<option class="normal-case font-normal" value="Times New Roman" :style="{ fontFamily: 'Times New Roman' }">Times New Roman</option>
 					<option class="normal-case font-normal" value="Georgia" :style="{ fontFamily: 'Georgia' }">Georgia</option>
 					<option class="normal-case font-normal" value="Arial" :style="{ fontFamily: 'Arial' }">Arial</option>
