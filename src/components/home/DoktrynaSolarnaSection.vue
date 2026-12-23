@@ -52,7 +52,11 @@ const serif = "font-['Playfair_Display'] font-bold tracking-tight text-white"
                 <div class="absolute inset-0 bg-gradient-to-b from-[#060912]/30 via-[#060912]/60 to-[#060912]"></div>
             </div>
             <h2 class="relative z-10 w-full max-w-7xl px-6 pb-4 md:pb-10">
-                <img class="w-[92%] max-w-5xl mx-auto drop-shadow-[0_0_30px_rgba(0,0,0,0.6)]" :src="useStaticAsset('doktryna_solarna_dark.png')" alt="Doktryna Solarna">
+                <!-- PNG jako maska, żeby napis miał ten sam kolor co godło na separatorze; cień na rodzicu, bo maska by go obcięła -->
+                <div class="w-[92%] max-w-5xl mx-auto drop-shadow-[0_0_30px_rgba(0,0,0,0.6)]">
+                    <div class="ds-mask w-full aspect-[1581/94] bg-amber-400" role="img" aria-label="Doktryna Solarna"
+                        :style="{ '--emblem': `url(${useStaticAsset('doktryna_solarna_dark.png')})` }"></div>
+                </div>
             </h2>
         </div>
 
