@@ -8,10 +8,12 @@ import Description from "./system/Description.vue"
 import { useStaticAsset } from "@/utils/useStaticAsset";
 
 // Każda podstrona to osobne załadowanie, więc Google Analytics włączamy przy każdym wejściu,
-// o ile użytkownik wcześniej zaakceptował cookies. Odsłonę strony gtag liczy sam.
+// o ile użytkownik wcześniej zaakceptował cookies. vue-gtag domyślnie wyłącza automatyczną
+// odsłonę (send_page_view: false), a routera tu nie ma, więc włączamy ją jawnie.
 configure({
     tagId: import.meta.env.PUBLIC_GTAG_ID,
-    initMode: 'manual'
+    initMode: 'manual',
+    config: { send_page_view: true }
 })
 
 // Na stronie polityki prywatności okno się nie otwiera: prowadzi do niej link z tego okna.
