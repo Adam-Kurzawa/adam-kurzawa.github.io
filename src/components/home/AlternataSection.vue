@@ -62,9 +62,9 @@ const stories = ref([
                 </div>
                 <ViewHeader :title="t('alternata-card.title')" :description="t('alternata-card.text')" />
             </div>
-            <!-- flex zamiast grida, żeby niepełny ostatni rząd był wyśrodkowany; szerokości = kolumny 1/2/4 z odstępem 1rem -->
-            <div class="flex flex-wrap justify-center gap-4">
-                <AlternataThumbnail v-for="story in stories" :key="story.key" class="w-full md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
+            <!-- 10 opowiadań: 5 kolumn (albo 2) daje pełne rzędy -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 lg:gap-y-2">
+                <AlternataThumbnail v-for="story in stories" :key="story.key" :title="t(`alternata-card.stories.${story.key}.title`)" :img="story.cover" :description="t(`alternata-card.stories.${story.key}.description`)" />
             </div>
         </div>
     </section>
