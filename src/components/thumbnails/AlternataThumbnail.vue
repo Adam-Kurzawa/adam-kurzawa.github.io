@@ -20,7 +20,7 @@ const props = defineProps([ 'title', 'img', 'description' ])
                 </div>
             </div>
         </div>
-        <h3 class="anthology-title text-2xl lg:text-xl font-serif leading-tight tracking-tight text-balance text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">{{ props.title }}</h3>
+        <h3 class="anthology-title text-2xl lg:text-xl font-['Playfair_Display'] font-bold leading-tight tracking-tight text-balance text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">{{ props.title }}</h3>
         <p class="anthology-text text-sm leading-relaxed text-pretty text-slate-600 dark:text-slate-300">{{ props.description }}</p>
     </article>
 </template>
