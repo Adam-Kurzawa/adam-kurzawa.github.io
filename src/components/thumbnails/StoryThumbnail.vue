@@ -41,7 +41,7 @@ const facts = computed(() => [
                 <SeriesIcon class="shrink-0" size="14" />
                 Cykl {{ props.series }}
             </a>
-            <h2 class="text-3xl md:text-5xl font-serif text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors leading-tight tracking-tight text-balance">
+            <h2 class="text-[1.23rem] md:text-4xl font-['Playfair_Display'] font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors leading-tight tracking-tight text-balance">
                 <a :href="props.href">{{ props.title }}</a>
             </h2>
         </header>
