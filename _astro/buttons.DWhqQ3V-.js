@@ -1,0 +1,1 @@
+var e=`!text-slate-900 dark:!text-white`,t=`hover:bg-blue-200 dark:hover:bg-blue-800 active:bg-blue-300 dark:active:bg-blue-700`,n=`!bg-transparent hover:!bg-blue-200 dark:hover:!bg-blue-800 active:!bg-blue-300 dark:active:!bg-blue-700`;export{t as n,e as r,n as t};

@@ -1,1 +1,0 @@
-import{n as e}from"./vue-app.DhGxsQS5.js";var t=e(`gallery`,{state:()=>({_images:[]}),getters:{images:e=>e._images,hasNoImages:e=>e._images.length===0},actions:{open(e){this._images=e},clear(){this._images=[]}}});export{t};
