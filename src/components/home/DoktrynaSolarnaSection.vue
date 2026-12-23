@@ -2,7 +2,6 @@
 import { useTranslation } from '@/utils/useTranslation'
 import { useStaticAsset } from '@/utils/useStaticAsset'
 import { codexUrl, wikiUrl } from '@/lib/urls.js'
-import HighlightedTag from '../system/HighlightedTag.vue'
 import DownloadIcon from '../icons/DownloadIcon.vue'
 import HeadphonesIcon from '../icons/HeadphonesIcon.vue'
 import ArrowRightIcon from '../icons/ArrowRightIcon.vue'
@@ -10,7 +9,7 @@ import ArrowRightIcon from '../icons/ArrowRightIcon.vue'
 const t = useTranslation()
 
 // firstVolume: Tom I z metadanych opowiadania, przekazany przez stronę Astro
-// { title, description, readHref, epubHref, audiobookHref, pages }
+// { title, description, readHref, epubHref, audiobookHref }
 const props = defineProps([ 'firstVolume' ])
 
 // Hasła bez wpisu w kodeksie (entry: undefined) wyświetlają się jako karta bez linku.
@@ -31,8 +30,8 @@ const factions = [
 ]
 
 const announcedVolumes = [
-    { number: '2', roman: 'II', art: 'sun' },
-    { number: '3', roman: 'III', art: 'eclipse' }
+    { number: '2', roman: 'II', cover: 'rebelia_cover.webp' },
+    { number: '3', roman: 'III', cover: 'pierwszy_prorok_cover.webp' }
 ]
 
 // Nagłówki jak Header2 („Moje wydania”), ale zawsze białe i z bursztynowym podkreśleniem
@@ -136,23 +135,19 @@ const serif = "font-['Playfair_Display'] font-bold tracking-tight text-white"
                     <div class="relative h-48 bg-[#0b1020] overflow-hidden">
                         <img v-if="props.firstVolume?.cover" :src="props.firstVolume.cover" :alt="props.firstVolume.title" class="absolute inset-0 w-full h-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-b from-[#060912]/60 via-transparent to-[#0c1124]/40"></div>
-                        <span class="absolute top-4 left-4 text-xs font-bold uppercase tracking-[0.3em] text-white">{{ t('doktryna-card.trilogy.volume') }} I</span>
-                        <HighlightedTag class="absolute top-3.5 right-4 !text-[10px] !px-2" :value="t('doktryna-card.trilogy.available')" />
+                        <span class="absolute top-3.5 left-4 px-2 py-1 bg-white text-slate-950 text-[10px] font-bold uppercase rounded">{{ t('doktryna-card.trilogy.volume') }} I</span>
                     </div>
                     <div class="flex flex-col flex-1 p-5 md:p-6">
                         <h4 :class="serif" class="text-2xl mb-3">
                             <a v-if="props.firstVolume?.readHref" :href="props.firstVolume.readHref" class="!text-white hover:!text-amber-300 transition-colors">{{ props.firstVolume.title }}</a>
                             <template v-else>{{ props.firstVolume?.title }}</template>
                         </h4>
-                        <p class="text-xs md:text-sm leading-relaxed text-slate-400 mb-3">{{ props.firstVolume?.description }}</p>
-                        <p v-if="props.firstVolume?.pages" class="text-[11px] text-slate-500 mb-5">
-                            ~{{ props.firstVolume.pages }} {{ t('doktryna-card.trilogy.pages') }}<template v-if="props.firstVolume.audiobookHref"> · {{ t('doktryna-card.trilogy.audiobook').toLowerCase() }}</template>
-                        </p>
-                        <div class="mt-auto grid grid-cols-2 gap-2">
+                        <p class="text-xs md:text-sm leading-relaxed text-slate-400 mb-5">{{ props.firstVolume?.description }}</p>
+                        <div class="mt-auto grid grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-2">
                             <a v-if="props.firstVolume?.epubHref" :href="props.firstVolume.epubHref" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 !text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors">
                                 <DownloadIcon size="14" /> EPUB
                             </a>
-                            <a v-if="props.firstVolume?.audiobookHref" :href="props.firstVolume.audiobookHref" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-white/50 hover:border-white hover:bg-white/5 !text-white text-xs font-bold transition-colors">
+                            <a v-if="props.firstVolume?.audiobookHref" :href="props.firstVolume.audiobookHref" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-white/50 hover:border-white hover:bg-white/5 !text-white text-xs font-bold uppercase tracking-wider transition-colors">
                                 <HeadphonesIcon size="14" /> {{ t('doktryna-card.trilogy.audiobook') }}
                             </a>
                         </div>
@@ -161,17 +156,15 @@ const serif = "font-['Playfair_Display'] font-bold tracking-tight text-white"
 
                 <!-- Tomy II i III: zapowiedzi -->
                 <article v-for="volume in announcedVolumes" :key="volume.number" class="group flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#0c1124]">
-                    <div class="relative h-48 bg-[#0b1020] flex items-center justify-center">
-                        <span class="absolute top-4 left-4 text-xs font-bold uppercase tracking-[0.3em] text-white">{{ t('doktryna-card.trilogy.volume') }} {{ volume.roman }}</span>
-                        <span class="absolute top-3.5 right-4 px-2 py-1 bg-white text-slate-950 text-[10px] font-bold uppercase rounded">{{ t('doktryna-card.trilogy.announced') }}</span>
-                        <div v-if="volume.art === 'sun'" class="ds-art-sun transition-transform duration-700 group-hover:scale-105"></div>
-                        <div v-else class="ds-art-eclipse transition-transform duration-700 group-hover:scale-105"></div>
+                    <div class="relative h-48 bg-[#0b1020] overflow-hidden">
+                        <img :src="useStaticAsset(volume.cover)" :alt="t(`doktryna-card.trilogy.volumes.${volume.number}.title`)" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-b from-[#060912]/60 via-transparent to-[#0c1124]/40"></div>
+                        <span class="absolute top-3.5 left-4 px-2 py-1 bg-white text-slate-950 text-[10px] font-bold uppercase rounded">{{ t('doktryna-card.trilogy.volume') }} {{ volume.roman }}</span>
                     </div>
                     <div class="flex flex-col flex-1 p-5 md:p-6">
                         <h4 :class="serif" class="text-2xl mb-3">{{ t(`doktryna-card.trilogy.volumes.${volume.number}.title`) }}</h4>
-                        <p class="text-xs md:text-sm leading-relaxed text-slate-400 mb-3">{{ t(`doktryna-card.trilogy.volumes.${volume.number}.text`) }}</p>
-                        <p class="text-[11px] text-slate-500 mb-5">{{ t('doktryna-card.trilogy.premiere') }}: {{ t(`doktryna-card.trilogy.volumes.${volume.number}.premiere`) }}</p>
-                        <span class="mt-auto flex items-center justify-center px-3 py-2.5 rounded-lg bg-slate-800/60 text-slate-400 text-xs font-bold cursor-default">{{ t('doktryna-card.trilogy.in-progress') }}</span>
+                        <p class="text-xs md:text-sm leading-relaxed text-slate-400 mb-5">{{ t(`doktryna-card.trilogy.volumes.${volume.number}.text`) }}</p>
+                        <span class="mt-auto flex items-center justify-center px-3 py-2.5 rounded-lg bg-slate-800/60 text-slate-400 text-xs font-bold uppercase tracking-wider cursor-default">{{ t('doktryna-card.trilogy.premiere') }}: {{ t(`doktryna-card.trilogy.volumes.${volume.number}.premiere`) }}</span>
                     </div>
                 </article>
             </div>
@@ -195,25 +188,5 @@ const serif = "font-['Playfair_Display'] font-bold tracking-tight text-white"
 .ds-mask {
     -webkit-mask: var(--emblem) center / contain no-repeat;
     mask: var(--emblem) center / contain no-repeat;
-}
-
-/* Tom II: rozżarzone słońce */
-.ds-art-sun {
-    width: 11rem;
-    height: 11rem;
-    border-radius: 9999px;
-    background: radial-gradient(circle, #fff7d6 0%, #fde68a 14%, #f5c26b 26%, rgba(205, 150, 90, 0.45) 42%, rgba(120, 90, 70, 0.18) 58%, transparent 72%);
-}
-
-/* Tom III: zaćmienie */
-.ds-art-eclipse {
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 9999px;
-    background: #000;
-    box-shadow:
-        0 0 0 3px #fcd34d,
-        0 0 18px 6px rgba(245, 158, 11, 0.75),
-        0 0 50px 18px rgba(234, 88, 12, 0.35);
 }
 </style>

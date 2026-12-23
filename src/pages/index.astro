@@ -11,7 +11,7 @@ import { showBlog } from '@/lib/flags.js'
 const bukowe = (await getStories()).find(s => s.metadata.documentId === 'bukowe_widziadlo')?.metadata
 const bukoweListenHref = bukowe?.youTubeVideoId ? youTubeUrl(bukowe.youTubeVideoId) : undefined
 const bukoweReadHref = bukowe?.href
-// Tom I Trylogii Soliana Bereya; strony liczone jako strony znormalizowane (1800 znaków)
+// Tom I Trylogii Soliana Bereya
 const wywarstwienie = (await getStories()).find(s => s.metadata.documentId === 'wywarstwienie')?.metadata
 const doktrynaFirstVolume = wywarstwienie && {
 	title: wywarstwienie.title,
@@ -19,8 +19,7 @@ const doktrynaFirstVolume = wywarstwienie && {
 	readHref: wywarstwienie.href,
 	cover: '/img/wywarstwienie_cover.jpg',
 	epubHref: epubUrl(wywarstwienie.documentId),
-	audiobookHref: wywarstwienie.youTubeVideoId ? youTubeUrl(wywarstwienie.youTubeVideoId) : undefined,
-	pages: Math.round(wywarstwienie.charactersCount / 1800)
+	audiobookHref: wywarstwienie.youTubeVideoId ? youTubeUrl(wywarstwienie.youTubeVideoId) : undefined
 }
 const newestPosts = showBlog ? (await getBlogPosts()).slice(0, 6) : []
 ---

@@ -162,12 +162,8 @@ export const messages = {
             "trilogy": {
                 "label": "Trylogia Soliana Bereya",
                 "volume": "Tom",
-                "available": "Dostępne",
-                "announced": "Zapowiedź",
-                "pages": "str.",
                 "audiobook": "Audiobook",
                 "premiere": "Premiera",
-                "in-progress": "W przygotowaniu",
                 "volumes": {
                     "2": {
                         "title": "Rebelia",
