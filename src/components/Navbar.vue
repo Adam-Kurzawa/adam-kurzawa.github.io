@@ -29,7 +29,7 @@ const t = useTranslation()
           <span class="absolute -bottom-1 left-0 w-0 h-px bg-blue-600 transition-all duration-300 group-hover:w-full "></span>
         </a>
       </nav>
-      <div class="flex items-center gap-1 lg:gap-5 lg:pl-8 lg:border-l border-slate-200 dark:border-slate-800 lg:ml-8">
+      <div class="flex items-center gap-1 lg:gap-5 lg:ml-8">
         <!-- Menu mobilne bez JS: <details> rozwija panel z linkami. -->
         <details class="mobile-menu lg:hidden">
           <summary class="flex items-center justify-center w-11 h-11 cursor-pointer list-none rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menu">
