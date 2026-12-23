@@ -34,7 +34,7 @@ const stories = ref([
         key: 'revelations'
     },
     {
-        cover: useStaticAsset('dinoverse.jpg'),
+        cover: useStaticAsset('dinoverse.webp'),
         key: 'dinoverse'
     },
     {
