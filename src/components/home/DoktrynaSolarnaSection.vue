@@ -151,7 +151,7 @@ const serif = "font-['Playfair_Display'] font-bold tracking-tight text-white"
                             <a v-if="props.firstVolume?.epubHref" :href="props.firstVolume.epubHref" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 !text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors">
                                 <DownloadIcon size="14" /> EPUB
                             </a>
-                            <a v-if="props.firstVolume?.audiobookHref" :href="props.firstVolume.audiobookHref" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-white/50 hover:border-white hover:bg-white/5 !text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                            <a v-if="props.firstVolume?.audiobookHref" :href="props.firstVolume.audiobookHref" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-yellow-900 hover:bg-yellow-800 active:bg-yellow-700 !text-white text-xs font-bold uppercase tracking-wider transition-colors">
                                 <HeadphonesIcon size="14" /> {{ t('doktryna-card.trilogy.audiobook') }}
                             </a>
                         </div>
