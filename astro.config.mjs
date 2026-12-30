@@ -6,7 +6,7 @@ import { satteri } from '@astrojs/markdown-satteri'
 import { markdownDecorate } from './src/lib/markdown-decorate.js'
 
 export default defineConfig({
-	site: 'https://adamkurzawa.pl',
+	site: 'https://alternata.net',
 	trailingSlash: 'ignore',
 	integrations: [
 		vue({
