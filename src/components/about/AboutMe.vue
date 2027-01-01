@@ -10,6 +10,8 @@ import SendIcon from '../icons/SendIcon.vue'
 const t = useTranslation()
 
 
+const portrait = useStaticAsset('adam_kurzawa.webp')
+
 const storiesLinks = [
 	{
 		name: "Nowa Fantastyka",
@@ -39,8 +41,8 @@ const contactLinks = [
 					class="relative aspect-[3/4] rounded-[1rem] overflow-hidden shadow-2xl">
 					<img alt="Adam Kurzawa"
 						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-						src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&amp;fit=crop&amp;q=80&amp;w=800">
-					<div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+						width="900" height="1238"
+						:src="portrait">
 				</div>
 			</div>
 		</div>
