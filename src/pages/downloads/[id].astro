@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GenericView from '@/GenericView.vue'
+import ViewHeader from '@/components/system/ViewHeader.vue'
+import PrimaryButton from '@/components/system/PrimaryButton.vue'
+import { epubUrl, getStories } from '@/lib/content.js'
+
+// Stały adres pobierania EPUB-a do podawania na zewnątrz (np. w opisach na YouTube): /downloads/<id>.
+// GitHub Pages nie robi przekierowań HTTP, więc do BFF przenosi przeglądarkę meta refresh.
+// BFF odsyła plik jako załącznik, więc ta strona zostaje na ekranie także po rozpoczęciu pobierania.
+export async function getStaticPaths() {
+	return (await getStories()).map(({ metadata }) => ({
+		params: { id: metadata.documentId },
+		props: { metadata }
+	}))
+}
+
+const { metadata } = Astro.props
+const href = epubUrl(metadata.documentId)
+---
+
+<BaseLayout alwaysVisible title={`Pobierz „${metadata.title}”`} description={metadata.description} image={`/img/${metadata.documentId}.jpg`}>
+	<Fragment slot="head">
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`1;url=${href}`} />
+	</Fragment>
+	<GenericView>
+		<ViewHeader title={metadata.title} description="Przygotowuję plik EPUB. Pobieranie rozpocznie się samo, ale czasem trzeba na nie poczekać nawet minutę." />
+		<div class="mt-10 space-y-4">
+			<p class="text-base text-slate-500 dark:text-slate-400">Pobieranie nie ruszyło?</p>
+			<PrimaryButton href={href} value="Pobierz ręcznie" class="w-fit" />
+		</div>
+	</GenericView>
+</BaseLayout>
